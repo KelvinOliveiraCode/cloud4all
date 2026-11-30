@@ -233,14 +233,6 @@ hr {
   color: var(--ink-3);
 }
 
-.eyebrow::before {
-  content: "";
-  width: 18px;
-  height: 1px;
-  background: var(--accent);
-  flex: none;
-}
-
 .folio {
   font-family: var(--f-mono);
   font-size: var(--step--1);

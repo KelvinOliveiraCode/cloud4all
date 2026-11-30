@@ -139,3 +139,11 @@ const ICONS = {
 export function formatNumber(n) {
   return new Intl.NumberFormat("pt-BR").format(n);
 }
+
+export function tapFeedback() {
+  try {
+    navigator.vibrate?.(8);
+  } catch {
+    // dispositivo sem vibração
+  }
+}

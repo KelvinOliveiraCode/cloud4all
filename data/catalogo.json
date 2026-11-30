@@ -2,10 +2,10 @@
   "fonte": "Cloud4All",
   "site": "https://kelvinoliveiracode.github.io/cloud4all/",
   "catalogo_json": "https://kelvinoliveiracode.github.io/cloud4all/catalogo.json",
-  "snapshot": "out/2026",
+  "snapshot": "nov/2026",
   "moeda": "BRL",
-  "nota_precos": "valores aproximados em reais para uso pequeno (conversão aproximada de USD 1 ≈ R$ 5,50); confirme sempre na página oficial de cada serviço",
-  "total": 124,
+  "nota_precos": "valores aproximados em reais para uso pequeno (conversão aproximada de USD 1 ≈ R$ 5,50); o plano gratuito da AWS vale até 6 meses para conta nova, com até 200 USD em créditos, e contas antigas podem manter 12 meses; confirme sempre na página oficial de cada serviço",
+  "total": 145,
   "areas": {
     "site": "Hospedar site",
     "app": "Rodar app ou API",
@@ -114,7 +114,7 @@
       "max": 45,
       "complexidade": 2,
       "frase": "liga o repositório e publica sozinho",
-      "gratuidade": "12 meses grátis para conta nova, depois por uso",
+      "gratuidade": "Plano gratuito por 6 meses para conta nova; contas antigas podem manter 12 meses. Confira limites na página oficial.",
       "doc": "https://aws.amazon.com/pt/amplify/",
       "preco": "https://aws.amazon.com/pt/amplify/pricing/"
     },
@@ -211,7 +211,7 @@
       "max": 200,
       "complexidade": 4,
       "frase": "banco relacional gerenciado, exige rede e acesso",
-      "gratuidade": "750 h/mês por 12 meses em conta nova",
+      "gratuidade": "Até 750 h/mês por 6 meses em conta nova; contas criadas antes de 15 de julho de 2025 mantêm 12 meses.",
       "doc": "https://aws.amazon.com/pt/rds/",
       "preco": "https://aws.amazon.com/pt/rds/pricing/"
     },
@@ -404,7 +404,7 @@
       "max": 30,
       "complexidade": 2,
       "frase": "guarda arquivos com link, paga pelo espaço",
-      "gratuidade": "5 GB grátis por 12 meses em conta nova",
+      "gratuidade": "Faixa gratuita no plano de até 6 meses para conta nova, com até 200 USD em créditos. Confira o limite na página oficial.",
       "doc": "https://aws.amazon.com/pt/s3/",
       "preco": "https://aws.amazon.com/pt/s3/pricing/"
     },
@@ -419,8 +419,8 @@
       "min": 0,
       "max": 30,
       "complexidade": 2,
-      "frase": "guarda-arquivos da Microsoft, com nível de entrada grátis",
-      "gratuidade": "5 GB grátis por 12 meses em conta nova",
+      "frase": "armazenamento de arquivos da Microsoft, com nível de entrada grátis",
+      "gratuidade": "5 GB grátis por 12 meses para clientes novos do Azure.",
       "doc": "https://azure.microsoft.com/pt-br/products/storage/blobs",
       "preco": "https://azure.microsoft.com/pt-br/pricing/details/storage/blobs/"
     },
@@ -484,7 +484,7 @@
       "max": 30,
       "complexidade": 3,
       "frase": "porta de entrada da sua API",
-      "gratuidade": "1 milhão de chamadas/mês por 12 meses",
+      "gratuidade": "1 milhão de chamadas/mês no plano gratuito de até 6 meses para conta nova.",
       "doc": "https://aws.amazon.com/pt/api-gateway/",
       "preco": "https://aws.amazon.com/pt/api-gateway/pricing/"
     },
@@ -532,7 +532,7 @@
       "max": 40,
       "complexidade": 3,
       "frase": "entrega o site mais rápido no mundo todo",
-      "gratuidade": "50 GB grátis por 12 meses",
+      "gratuidade": "1 milhão de requisições e 100 GB de transferência por mês no plano gratuito de até 6 meses para conta nova.",
       "doc": "https://aws.amazon.com/pt/cloudfront/",
       "preco": "https://aws.amazon.com/pt/cloudfront/pricing/"
     },
@@ -724,7 +724,7 @@
       "max": 60,
       "complexidade": 3,
       "frase": "reconhece rostos e objetos em fotos",
-      "gratuidade": "5 mil imagens/mês por 12 meses",
+      "gratuidade": "Mil imagens/mês no plano gratuito de até 6 meses para conta nova; a página do serviço ainda cita 12 meses para contas antigas.",
       "doc": "https://aws.amazon.com/pt/rekognition/",
       "preco": "https://aws.amazon.com/pt/rekognition/pricing/"
     },
@@ -2023,6 +2023,376 @@
       "gratuidade": "Sem nível gratuito",
       "doc": "https://docs.digitalocean.com/products/networking/load-balancers/",
       "preco": "https://www.digitalocean.com/pricing"
+    },
+    {
+      "id": "vercel-hobby",
+      "provedor": "Vercel",
+      "nome": "Hobby",
+      "areas": [
+        "site",
+        "app"
+      ],
+      "gratis": "sempre",
+      "min": 0,
+      "max": 0,
+      "complexidade": 1,
+      "frase": "Publica site e aplicação a partir de um repositório e entrega um endereço na internet.",
+      "gratuidade": "Plano Hobby sem mensalidade e sem prazo. Passar dos limites pausa o recurso por 30 dias.",
+      "doc": "https://vercel.com/docs/plans/hobby",
+      "preco": "https://vercel.com/pricing"
+    },
+    {
+      "id": "vercel-blob",
+      "provedor": "Vercel",
+      "nome": "Blob",
+      "areas": [
+        "arquivos"
+      ],
+      "gratis": "sempre",
+      "min": 0,
+      "max": 0,
+      "complexidade": 2,
+      "frase": "Guarda arquivos gerados pela aplicação, como imagens e envios de usuários.",
+      "gratuidade": "No plano Hobby: 1 GB de armazenamento e 10 GB de transferência por mês, sem prazo.",
+      "doc": "https://vercel.com/docs/storage",
+      "preco": "https://vercel.com/pricing"
+    },
+    {
+      "id": "netlify-free",
+      "provedor": "Netlify",
+      "nome": "Free",
+      "areas": [
+        "site",
+        "app",
+        "arquivos"
+      ],
+      "gratis": "sempre",
+      "min": 0,
+      "max": 0,
+      "complexidade": 2,
+      "frase": "Publica site, roda funções no servidor e guarda arquivos no mesmo painel.",
+      "gratuidade": "Plano Free para sempre, com 300 créditos por mês para build, processamento, banda e requisições.",
+      "doc": "https://docs.netlify.com/manage/accounts-and-billing/billing/overview/",
+      "preco": "https://netlify.com/pricing/"
+    },
+    {
+      "id": "netlify-functions",
+      "provedor": "Netlify",
+      "nome": "Functions",
+      "areas": [
+        "app"
+      ],
+      "gratis": "sempre",
+      "min": 0,
+      "max": 0,
+      "complexidade": 2,
+      "frase": "Roda código no servidor sob demanda, junto com o site, sem manter máquina própria.",
+      "gratuidade": "Incluído no plano Free, dentro dos 300 créditos mensais.",
+      "doc": "https://docs.netlify.com/build/functions/overview/",
+      "preco": "https://netlify.com/pricing/"
+    },
+    {
+      "id": "render-static",
+      "provedor": "Render",
+      "nome": "Static Site",
+      "areas": [
+        "site"
+      ],
+      "gratis": "sempre",
+      "min": 0,
+      "max": 0,
+      "complexidade": 1,
+      "frase": "Hospeda a parte visual do site em rede de distribuição, com domínio e certificado.",
+      "gratuidade": "Gratuito para sempre, dentro do limite de banda e dos minutos de build do workspace.",
+      "doc": "https://render.com/docs/static-sites",
+      "preco": "https://render.com/pricing"
+    },
+    {
+      "id": "render-web",
+      "provedor": "Render",
+      "nome": "Free Web Service",
+      "areas": [
+        "app"
+      ],
+      "gratis": "sempre",
+      "min": 0,
+      "max": 0,
+      "complexidade": 2,
+      "frase": "Sobe aplicação web que dorme após 15 minutos sem acesso e acorda em cerca de um minuto.",
+      "gratuidade": "750 horas de instância por mês no workspace, sem prazo. Fim das horas suspende o serviço até o mês seguinte.",
+      "doc": "https://render.com/docs/free",
+      "preco": "https://render.com/pricing"
+    },
+    {
+      "id": "render-postgres",
+      "provedor": "Render",
+      "nome": "Free Postgres",
+      "areas": [
+        "banco"
+      ],
+      "gratis": "temporario",
+      "min": 0,
+      "max": 0,
+      "complexidade": 2,
+      "frase": "Banco Postgres gerenciado para os dados da aplicação.",
+      "gratuidade": "Gratuito por 30 dias após a criação. Depois o banco expira e os dados são perdidos.",
+      "doc": "https://render.com/docs/postgresql",
+      "preco": "https://render.com/pricing"
+    },
+    {
+      "id": "fly-free",
+      "provedor": "Fly.io",
+      "nome": "Free plan",
+      "areas": [
+        "app",
+        "site"
+      ],
+      "gratis": "sempre",
+      "min": 0,
+      "max": 0,
+      "complexidade": 3,
+      "frase": "Roda aplicação em máquina virtual na região escolhida, com endereço público.",
+      "gratuidade": "Sem taxa mensal. Com cartão são 5 dólares de uso por mês; sem cartão, 1 dólar por 7 dias.",
+      "doc": "https://fly.io/docs/about/free-plan/",
+      "preco": "https://fly.io/docs/about/pricing/"
+    },
+    {
+      "id": "fly-volumes",
+      "provedor": "Fly.io",
+      "nome": "Volumes",
+      "areas": [
+        "arquivos"
+      ],
+      "gratis": "sempre",
+      "min": 0,
+      "max": 0,
+      "complexidade": 2,
+      "frase": "Disco local persistente para dados que precisam sobreviver a reinício e novo deploy.",
+      "gratuidade": "Dentro dos 5 dólares mensais do plano Free, com até 5 GB por volume e 3 máquinas.",
+      "doc": "https://fly.io/docs/reference/volumes/",
+      "preco": "https://fly.io/docs/about/pricing/"
+    },
+    {
+      "id": "fly-postgres",
+      "provedor": "Fly.io",
+      "nome": "Managed Postgres Developer",
+      "areas": [
+        "banco"
+      ],
+      "gratis": "nao",
+      "min": 4,
+      "max": 4,
+      "complexidade": 2,
+      "frase": "Cluster Postgres gerenciado com 2 nós e 5 GB, que pausa após 15 minutos sem conexão.",
+      "gratuidade": "Não é gratuito. Custa 4 dólares por mês, descontados dos 5 dólares do plano Free.",
+      "doc": "https://fly.io/docs/about/free-plan/",
+      "preco": "https://fly.io/docs/about/pricing/"
+    },
+    {
+      "id": "supabase-free",
+      "provedor": "Supabase",
+      "nome": "Plano Free",
+      "areas": [
+        "site",
+        "app",
+        "banco",
+        "arquivos",
+        "dados"
+      ],
+      "gratis": "sempre",
+      "min": 0,
+      "max": 0,
+      "complexidade": 1,
+      "frase": "Banco, arquivos e autenticação em um painel para começar sem pagar.",
+      "gratuidade": "Dois projetos ativos, banco de 500 MB e 1 GB de arquivos. Projetos pausam após uma semana sem uso.",
+      "doc": "https://supabase.com/docs/guides/platform/billing-on-supabase",
+      "preco": "https://supabase.com/pricing"
+    },
+    {
+      "id": "supabase-pro",
+      "provedor": "Supabase",
+      "nome": "Plano Pro",
+      "areas": [
+        "site",
+        "app",
+        "banco",
+        "arquivos",
+        "dados"
+      ],
+      "gratis": "nao",
+      "min": 25,
+      "max": 25,
+      "complexidade": 1,
+      "frase": "Plano pago para projetos maiores, com disco e usuários além da faixa gratuita.",
+      "gratuidade": "Sem gratuidade. Começa em 25 dólares por mês para o primeiro projeto.",
+      "doc": "https://supabase.com/docs/guides/platform/billing-on-supabase",
+      "preco": "https://supabase.com/pricing"
+    },
+    {
+      "id": "mongo-m0",
+      "provedor": "MongoDB Atlas",
+      "nome": "Cluster Free M0",
+      "areas": [
+        "banco",
+        "dados"
+      ],
+      "gratis": "sempre",
+      "min": 0,
+      "max": 0,
+      "complexidade": 1,
+      "frase": "Banco de documentos gratuito para aprender e testar aplicações pequenas.",
+      "gratuidade": "Grátis para sempre com 512 MB, memória compartilhada e até 100 operações por segundo.",
+      "doc": "https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/",
+      "preco": "https://www.mongodb.com/pricing"
+    },
+    {
+      "id": "mongo-flex",
+      "provedor": "MongoDB Atlas",
+      "nome": "Cluster Flex",
+      "areas": [
+        "banco",
+        "dados"
+      ],
+      "gratis": "nao",
+      "min": 8,
+      "max": 30,
+      "complexidade": 1,
+      "frase": "Cluster pago por uso para projetos que saíram da faixa gratuita.",
+      "gratuidade": "Sem gratuidade. O custo mensal varia de 8 a 30 dólares conforme o uso.",
+      "doc": "https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/",
+      "preco": "https://www.mongodb.com/pricing"
+    },
+    {
+      "id": "mongo-m10",
+      "provedor": "MongoDB Atlas",
+      "nome": "Cluster Dedicated M10",
+      "areas": [
+        "banco",
+        "dados"
+      ],
+      "gratis": "nao",
+      "min": 56.94,
+      "max": 56.94,
+      "complexidade": 3,
+      "frase": "Cluster dedicado para carga maior, com mais controle de desempenho.",
+      "gratuidade": "Sem gratuidade. Começa em 56,94 dólares por mês.",
+      "doc": "https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/",
+      "preco": "https://www.mongodb.com/pricing"
+    },
+    {
+      "id": "ibm-free",
+      "provedor": "IBM Cloud",
+      "nome": "Produtos sempre gratuitos",
+      "areas": [
+        "site",
+        "app",
+        "banco",
+        "arquivos",
+        "dados",
+        "ia",
+        "qualquer"
+      ],
+      "gratis": "sempre",
+      "min": 0,
+      "max": 0,
+      "complexidade": 2,
+      "frase": "Conta gratuita com dezenas de produtos liberados sem prazo.",
+      "gratuidade": "Mais de 40 produtos sempre gratuitos, sem limite de tempo. A conta também oferece 200 dólares em créditos por 30 dias.",
+      "doc": "https://www.ibm.com/products/cloud/free",
+      "preco": "https://www.ibm.com/products/cloud/pricing"
+    },
+    {
+      "id": "ibm-db2-free",
+      "provedor": "IBM Cloud",
+      "nome": "Db2 on Cloud Free",
+      "areas": [
+        "banco",
+        "dados"
+      ],
+      "gratis": "sempre",
+      "min": 0,
+      "max": 0,
+      "complexidade": 2,
+      "frase": "Banco relacional gerenciado com uma faixa pequena gratuita.",
+      "gratuidade": "Plano Free perpétuo com 200 MB de armazenamento. O plano pago começa em 630 dólares por mês.",
+      "doc": "https://www.ibm.com/products/db2-database/pricing",
+      "preco": "https://www.ibm.com/products/db2-database/pricing"
+    },
+    {
+      "id": "ibm-cos",
+      "provedor": "IBM Cloud",
+      "nome": "Object Storage One-Rate",
+      "areas": [
+        "arquivos",
+        "dados"
+      ],
+      "gratis": "nao",
+      "min": 10,
+      "max": 10,
+      "complexidade": 2,
+      "frase": "Guarda arquivos e objetos com uma taxa única por terabyte.",
+      "gratuidade": "Sem plano gratuito informado. A taxa única começa em 10 dólares por TB por mês.",
+      "doc": "https://www.ibm.com/products/cloud-object-storage/storage-classes",
+      "preco": "https://www.ibm.com/products/cloud-object-storage/storage-classes"
+    },
+    {
+      "id": "alibaba-trial",
+      "provedor": "Alibaba Cloud",
+      "nome": "Teste gratuito de produtos",
+      "areas": [
+        "site",
+        "app",
+        "banco",
+        "arquivos",
+        "dados",
+        "rede",
+        "ia",
+        "qualquer"
+      ],
+      "gratis": "temporario",
+      "min": 0,
+      "max": 0,
+      "complexidade": 2,
+      "frase": "Teste de vários produtos por prazo limitado para conhecer a plataforma.",
+      "gratuidade": "Gratuito para usuários novos, uma vez por produto, com prazo definido em cada item.",
+      "doc": "https://www.alibabacloud.com/help/en/user-center/product-overview/learn-about-free-trials",
+      "preco": "https://www.alibabacloud.com/en/free"
+    },
+    {
+      "id": "alibaba-ecs",
+      "provedor": "Alibaba Cloud",
+      "nome": "ECS teste de 3 meses",
+      "areas": [
+        "site",
+        "app",
+        "rede",
+        "qualquer"
+      ],
+      "gratis": "temporario",
+      "min": 0,
+      "max": 0,
+      "complexidade": 2,
+      "frase": "Servidor virtual com teste gratuito de três meses para usuários novos.",
+      "gratuidade": "Teste gratuito de três meses. Depois o servidor segue a tabela paga.",
+      "doc": "https://www.alibabacloud.com/en/product/ecs",
+      "preco": "https://www.alibabacloud.com/en/product/ecs"
+    },
+    {
+      "id": "alibaba-oss",
+      "provedor": "Alibaba Cloud",
+      "nome": "OSS teste gratuito",
+      "areas": [
+        "arquivos",
+        "dados"
+      ],
+      "gratis": "temporario",
+      "min": 0,
+      "max": 0,
+      "complexidade": 2,
+      "frase": "Armazenamento de objetos com faixa gratuita para usuários novos.",
+      "gratuidade": "500 GB por um mês para pessoa física e 1 TB por um mês para empresa, com verificação de identidade.",
+      "doc": "https://www.alibabacloud.com/help/en/oss/free-quota-for-new-users",
+      "preco": "https://www.alibabacloud.com/en/product/oss/pricing"
     }
   ]
 }

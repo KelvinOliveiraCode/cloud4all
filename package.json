@@ -6,9 +6,10 @@
   "type": "module",
   "scripts": {
     "serve": "python -m http.server 8033",
+    "resumo": "node scripts/gerar-resumo.mjs",
     "audit": "node audit-syntax.cjs && node audit-classes.cjs",
     "test": "node --test tests/*.test.mjs",
-    "verify": "npm run audit && npm test"
+    "verify": "npm run resumo && npm run audit && npm test"
   },
   "keywords": [
     "cloud",

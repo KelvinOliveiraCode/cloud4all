@@ -1,4 +1,4 @@
-import { h, icon } from "../core/dom.js";
+import { h, icon, tapFeedback } from "../core/dom.js";
 import { getCatalog, catalogIndex } from "../core/data.js";
 import { areaChoices, recommend, BUDGETS, LEVELS } from "../engine/recommend.js";
 import { priceLabel, gratuityLabel, complexityLabel, areaName } from "../core/format.js";
@@ -6,22 +6,29 @@ import { seedPrompt } from "../core/store.js";
 import { viewHead } from "../ui/parts.js";
 import { art } from "../art.js";
 
-export default async function encontrarView() {
+export default async function encontrarView(ctx) {
   const catalog = await getCatalog();
   const index = catalogIndex(catalog);
   const areas = areaChoices(catalog);
 
   const state = {
     step: 0,
-    area: null,
-    budget: null,
-    level: null,
-    provider: null,
+    area: ctx.query?.get("area") || null,
+    budget: ctx.query?.get("orcamento") || null,
+    level: ctx.query?.get("nivel") || null,
+    provider: ctx.query?.get("provedor") || null,
     result: null,
   };
 
+  if (state.area && !areas.some((item) => item.id === state.area)) state.area = null;
+  if (state.budget && !BUDGETS.some((item) => item.id === state.budget)) state.budget = null;
+  if (state.level && !LEVELS.some((item) => item.id === state.level)) state.level = null;
+  if (state.provider && state.provider !== "any" && !index.providers.some(([name]) => name === state.provider)) state.provider = null;
+  if (state.provider === "any") state.provider = null;
+
   const stepsRoot = h("div", { class: "finder-steps", "aria-label": "Etapas da recomendação" });
   const panelRoot = h("div", { class: "finder-panel" });
+  const copyState = h("p", { class: "copy-state", role: "status", "aria-live": "polite" });
   const finder = h("div", { class: "finder" }, stepsRoot, panelRoot);
 
   function renderSteps() {
@@ -143,7 +150,10 @@ export default async function encontrarView() {
             class: "choice",
             type: "button",
             "aria-pressed": selected === option.id ? "true" : "false",
-            onclick: () => onPick(option.id),
+            onclick: () => {
+              tapFeedback();
+              onPick(option.id);
+            },
           },
           h("strong", {}, option.title),
           h("span", {}, option.hint)
@@ -204,6 +214,16 @@ export default async function encontrarView() {
     );
   }
 
+  function syncUrl() {
+    const params = new URLSearchParams();
+    if (state.area) params.set("area", state.area);
+    if (state.budget) params.set("orcamento", state.budget);
+    if (state.level) params.set("nivel", state.level);
+    params.set("provedor", state.provider ?? "any");
+    if (state.result) params.set("feito", "1");
+    history.replaceState(null, "", "#/encontrar?" + params.toString());
+  }
+
   function finish() {
     state.result = recommend(catalog, {
       area: state.area,
@@ -211,8 +231,31 @@ export default async function encontrarView() {
       level: state.level,
       provider: state.provider,
     });
+    syncUrl();
     renderSteps();
     renderPanel();
+  }
+
+  async function copyResult() {
+    if (!state.result?.top) return;
+    const top = state.result.top;
+    const text = [
+      "Cloud4All Brasil, meu ponto de partida:",
+      top.provedor + " " + top.nome,
+      "Preço: " + priceLabel(top),
+      "Gratuidade: " + gratuityLabel(top),
+      "Complexidade: " + top.complexidade + "/5",
+      "Trilha: " + state.result.audit.map((entry) => entry.label + " " + entry.count).join(" > "),
+      "Retrato " + catalog.snapshot + ". Confira na página oficial.",
+      window.location.href,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      copyState.textContent = "Resultado copiado. Cole onde quiser comparar.";
+    } catch {
+      copyState.textContent = "Não foi possível copiar. Selecione o texto na tela.";
+    }
+    tapFeedback();
   }
 
   function renderResult() {
@@ -314,9 +357,16 @@ export default async function encontrarView() {
               "Montar prompt com este serviço",
               icon("spark", 15)
             ),
-            h("a", { class: "btn btn--quiet", href: `#/catalogo?q=${encodeURIComponent(top.nome)}` }, "Ver no catálogo")
+            h("a", { class: "btn btn--quiet", href: `#/catalogo?q=${encodeURIComponent(top.nome)}` }, "Ver no catálogo"),
+            h(
+              "button",
+              { class: "btn btn--quiet", type: "button", onclick: copyResult },
+              "Copiar resultado",
+              icon("copy", 15)
+            )
           )
         ),
+        copyState,
         h(
           "div",
           { class: "result-side" },
@@ -391,12 +441,17 @@ export default async function encontrarView() {
     state.level = null;
     state.provider = null;
     state.result = null;
+    syncUrl();
     renderSteps();
     renderPanel();
   }
 
-  renderSteps();
-  renderPanel();
+  if (ctx.query?.get("feito") === "1" && state.area && state.budget && state.level) {
+    finish();
+  } else {
+    renderSteps();
+    renderPanel();
+  }
 
   const node = h(
     "div",

@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-10-28",
+  "atualizado_em": "2026-11-30",
   "aviso": "Preços, vouchers e nomes de exame mudam. Confirme sempre no site oficial antes de pagar.",
   "plataformas": [
     {
@@ -169,6 +169,50 @@
       "url": "https://www.digitalocean.com/community/tutorials",
       "verificado": true,
       "verificado_em": "2026-10-28"
+    },
+    {
+      "id": "ms-learn-1",
+      "provedor": "Azure",
+      "nome": "Monitorar máquinas virtuais no Azure",
+      "tipo": "curso",
+      "nivel": "iniciante",
+      "custo": "gratuito com conta",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-azure-vm-using-diagnostic-data/",
+      "verificado": true,
+      "verificado_em": "2026-11-30"
+    },
+    {
+      "id": "ms-learn-2",
+      "provedor": "Azure",
+      "nome": "Conceitos de nuvem no Azure",
+      "tipo": "trilha",
+      "nivel": "iniciante",
+      "custo": "gratuito",
+      "url": "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",
+      "verificado": true,
+      "verificado_em": "2026-11-30"
+    },
+    {
+      "id": "ms-learn-3",
+      "provedor": "Azure",
+      "nome": "Arquitetura e serviços do Azure",
+      "tipo": "curso",
+      "nivel": "iniciante",
+      "custo": "gratuito",
+      "url": "https://learn.microsoft.com/en-us/training/modules/azure-storage-fundamentals/",
+      "verificado": true,
+      "verificado_em": "2026-11-30"
+    },
+    {
+      "id": "ms-learn-4",
+      "provedor": "Azure",
+      "nome": "Serviços de armazenamento do Azure",
+      "tipo": "curso",
+      "nivel": "iniciante",
+      "custo": "gratuito",
+      "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/",
+      "verificado": true,
+      "verificado_em": "2026-11-30"
     }
   ]
 }

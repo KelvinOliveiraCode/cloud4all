@@ -711,8 +711,7 @@
   position: sticky;
   top: var(--header-h);
   z-index: 40;
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--paper);
   border-bottom: 1px solid var(--rule);
   padding-block: var(--s-3);
   margin-bottom: var(--s-6);

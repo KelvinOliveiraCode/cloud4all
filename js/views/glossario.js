@@ -21,7 +21,7 @@ export async function glossarioView(ctx) {
   const state = {
     query: ctx.query?.get("q") ?? "",
     cat: ctx.query?.get("cat") ?? "todos",
-    letter: "todos",
+    letter: ctx.query?.get("letra") ?? "todos",
   };
 
   if (state.cat !== "todos" && !categories[state.cat]) state.cat = "todos";
@@ -145,8 +145,18 @@ export async function glossarioView(ctx) {
     });
   }
 
+  function syncUrl() {
+    const params = new URLSearchParams();
+    if (state.query) params.set("q", state.query);
+    if (state.cat !== "todos") params.set("cat", state.cat);
+    if (state.letter !== "todos") params.set("letra", state.letter);
+    const suffix = params.toString();
+    history.replaceState(null, "", "#/glossario" + (suffix ? "?" + suffix : ""));
+  }
+
   function renderList() {
     const results = filtered();
+    syncUrl();
     clear(listRoot);
     countLabel.textContent = `${results.length} ${results.length === 1 ? "termo" : "termos"}`;
     activeCatLabel.textContent =

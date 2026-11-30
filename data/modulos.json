@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-10-28",
+  "atualizado_em": "2026-11-30",
   "itens": [
     {
       "id": "m1",
@@ -382,6 +382,262 @@
           ],
           "correta": 2,
           "explica": "O catálogo é um retrato com data. A página oficial é a fonte que vale no momento da compra."
+        }
+      ]
+    },
+    {
+      "id": "m7",
+      "numero": 7,
+      "titulo": "Rede e domínio",
+      "chamada": "Entenda como o endereço do seu site chega até as pessoas.",
+      "cartoes": [
+        {
+          "t": "Domínio",
+          "d": "É o nome que a pessoa digita para chegar ao seu site. Você registra esse nome e paga por ele todo ano."
+        },
+        {
+          "t": "DNS",
+          "d": "É a lista que traduz o nome em endereço de servidor. Quando você troca o servidor, muda essa lista."
+        },
+        {
+          "t": "Registro e hospedagem",
+          "d": "Registrar o nome e hospedar o site são coisas separadas. Você pode registrar em um lugar e hospedar em outro."
+        },
+        {
+          "t": "HTTPS",
+          "d": "É a versão segura da conexão. O cadeado no navegador mostra que os dados vão e voltam protegidos."
+        },
+        {
+          "t": "Certificado",
+          "d": "É o arquivo que garante que o site é mesmo quem diz ser. Ele tem prazo de validade e precisa ser renovado."
+        },
+        {
+          "t": "Propagação",
+          "d": "É o tempo que a mudança no DNS leva para se espalhar. Nesse período, cada pessoa pode ver um endereço diferente."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "O que o DNS faz?",
+          "opcoes": [
+            "Traduz o nome do site no endereço do servidor",
+            "Guarda as fotos do site",
+            "Monta o layout da página"
+          ],
+          "correta": 0,
+          "explica": "O DNS liga o nome que você digita ao endereço real do servidor."
+        },
+        {
+          "q": "Registrar o domínio e hospedar o site são a mesma coisa?",
+          "opcoes": [
+            "Sim, sempre vem juntos",
+            "Não, são serviços separados",
+            "Só se o site for pago"
+          ],
+          "correta": 1,
+          "explica": "O nome pode ser registrado em uma empresa e o site ficar em outra."
+        },
+        {
+          "q": "Por que a mudança no DNS demora a valer para todos?",
+          "opcoes": [
+            "Por causa da propagação",
+            "Porque o site desliga",
+            "Porque o certificado venceu"
+          ],
+          "correta": 0,
+          "explica": "Cada parte da internet guarda uma cópia por um tempo, e ela só atualiza depois."
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "numero": 8,
+      "titulo": "Infraestrutura como código",
+      "chamada": "Aprenda a montar o ambiente lendo um arquivo, em vez de clicar em telas.",
+      "cartoes": [
+        {
+          "t": "A ideia",
+          "d": "Você descreve servidores e redes em um arquivo de texto. Esse arquivo vira o ambiente quando é aplicado."
+        },
+        {
+          "t": "Arquivo de estado",
+          "d": "É o registro do que já foi criado. Ele evita montar a mesma máquina duas vezes."
+        },
+        {
+          "t": "Idempotente",
+          "d": "É rodar o mesmo arquivo várias vezes sem duplicar nada. O resultado final é sempre o mesmo."
+        },
+        {
+          "t": "Revisão",
+          "d": "Mudança no ambiente passa a ser revisada como código. Outra pessoa lê antes de aplicar."
+        },
+        {
+          "t": "Plan",
+          "d": "É a prévia do que vai mudar. Você lê a lista antes de deixar o sistema agir."
+        },
+        {
+          "t": "Rolar de volta",
+          "d": "Se a mudança deu errado, você volta ao arquivo anterior. O ambiente acompanha o texto."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "O que é um arquivo de estado?",
+          "opcoes": [
+            "O registro do que já foi criado",
+            "Uma foto do site",
+            "Uma cópia do banco"
+          ],
+          "correta": 0,
+          "explica": "Ele guarda o que existe hoje, para o sistema saber o que criar e o que remover."
+        },
+        {
+          "q": "O que significa idempotente?",
+          "opcoes": [
+            "Rodar sem internet",
+            "Rodar muitas vezes sem duplicar",
+            "Rodar só uma vez por dia"
+          ],
+          "correta": 1,
+          "explica": "Você pode aplicar o mesmo arquivo de novo e o ambiente continua igual."
+        },
+        {
+          "q": "Para que serve o plan?",
+          "opcoes": [
+            "Para ver a mudança antes de aplicar",
+            "Para apagar a cópia de segurança",
+            "Para trocar o domínio"
+          ],
+          "correta": 0,
+          "explica": "O plan mostra a lista do que será criado, alterado ou removido."
+        }
+      ]
+    },
+    {
+      "id": "m9",
+      "numero": 9,
+      "titulo": "Observabilidade na prática",
+      "chamada": "Ver o que acontece com o site sem adivinhar.",
+      "cartoes": [
+        {
+          "t": "O que é observabilidade",
+          "d": "É olhar os sinais que o sistema emite para entender o que ele faz. Com esses sinais você responde: está no ar, está lento, está errando."
+        },
+        {
+          "t": "Três sinais que importam",
+          "d": "Logs são as mensagens que o programa escreve. Métricas são números ao longo do tempo. Rastros mostram o caminho de um pedido entre os serviços."
+        },
+        {
+          "t": "Comece pelo que dói",
+          "d": "Escolha uma dor real, como a página que demora. Instrumente só esse caminho antes de tentar cobrir tudo."
+        },
+        {
+          "t": "Alerta bom é acionável",
+          "d": "Um alerta precisa dizer o que quebrou e o que fazer. Se ninguém age ao receber, o alerta é ruído."
+        },
+        {
+          "t": "Verifique na página oficial",
+          "d": "Antes de contratar, abra o site do provedor e confira o recurso, o preço e o limite do plano. A tela da ferramenta não substitui a página oficial."
+        },
+        {
+          "t": "Ritual curto",
+          "d": "Uma vez por semana, abra o painel, olhe os alertas da semana e anote uma ação. Repita até virar hábito."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Qual é o primeiro passo de observabilidade que costuma dar certo?",
+          "opcoes": [
+            "Cobrir tudo de uma vez",
+            "Escolher uma dor real e instrumentar esse caminho",
+            "Comprar a ferramenta mais cara"
+          ],
+          "correta": 1,
+          "explica": "Um caminho pequeno e conhecido ensina mais que um painel enorme e vazio."
+        },
+        {
+          "q": "O que é um bom alerta?",
+          "opcoes": [
+            "Dizer o que quebrou e o que fazer",
+            "Chegar a cada minuto sem parar",
+            "Ser bonito no painel"
+          ],
+          "correta": 0,
+          "explica": "Alerta que não leva a ação vira ruído e as pessoas param de ler."
+        },
+        {
+          "q": "Onde conferir recurso, preço e limite de um serviço de nuvem?",
+          "opcoes": [
+            "No comentário de um fórum",
+            "Na página oficial do provedor",
+            "Na tela da sua aplicação"
+          ],
+          "correta": 1,
+          "explica": "A página oficial é a fonte que vale na hora de decidir e pagar."
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "numero": 10,
+      "titulo": "Pedir antes de pagar",
+      "chamada": "Leve o link do site a uma IA e volte com perguntas melhores.",
+      "cartoes": [
+        {
+          "t": "A ideia em uma frase",
+          "d": "Antes de pagar, peça a uma IA que leia o site e explique o serviço em linguagem simples. A IA ajuda a entender, não decide por você."
+        },
+        {
+          "t": "O que levar",
+          "d": "Copie o link da página oficial. Se puder, copie também o trecho do preço e o trecho dos limites do plano."
+        },
+        {
+          "t": "Pedido que funciona",
+          "d": "Escreva: resuma em cinco pontos, diga o que está incluso, aponte pegadinhas e liste o que eu devo conferir antes de assinar."
+        },
+        {
+          "t": "Pergunte o que falta",
+          "d": "Peça também: o que não está claro nesta página e quais perguntas eu faço ao suporte. A resposta costuma revelar o que você não viu."
+        },
+        {
+          "t": "Confira sempre",
+          "d": "Toda recomendação volta para a página oficial. Preço, limite e condição mudam, e a decisão é sua."
+        },
+        {
+          "t": "Guarde o combinado",
+          "d": "Anote em uma linha o que foi prometido e a data. Se algo mudar depois, você compara com o que estava escrito."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "O que você leva para a IA nesse pedido?",
+          "opcoes": [
+            "O link da página oficial",
+            "Só o nome do serviço",
+            "Um print sem data"
+          ],
+          "correta": 0,
+          "explica": "Com o link, a IA trabalha sobre o texto real da página e não sobre memória."
+        },
+        {
+          "q": "Depois da resposta da IA, o que fazer?",
+          "opcoes": [
+            "Pagar na hora",
+            "Conferir preço e limites na página oficial",
+            "Pedir para a IA assinar"
+          ],
+          "correta": 1,
+          "explica": "A recomendação é ponto de partida. A conferência na fonte oficial é o que fecha a decisão."
+        },
+        {
+          "q": "Qual pedido costuma render mais?",
+          "opcoes": [
+            "Diga se é bom",
+            "Resuma, aponte pegadinhas e liste o que conferir",
+            "Escreva o contrato"
+          ],
+          "correta": 1,
+          "explica": "Pedido específico devolve lista útil. Pedido vago devolve texto genérico."
         }
       ]
     }

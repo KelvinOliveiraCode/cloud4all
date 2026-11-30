@@ -18,6 +18,8 @@ export function buildPrompt({ area, budgetLabel, levelLabel, provider, service, 
   const lines = [];
 
   lines.push("Quero escolher um serviço de nuvem e preciso de ajuda para decidir.");
+  lines.push("Site para consultar: https://kelvinoliveiracode.github.io/cloud4all/");
+  lines.push("Abra o endereço, leia o catálogo e o glossário e siga as regras de honestidade antes de responder.");
   lines.push("");
   lines.push(`Objetivo: ${AREA_TEXT[area] ?? "usar nuvem"}.`);
   lines.push(`Orçamento mensal aceitável: ${budgetLabel}.`);
@@ -42,6 +44,7 @@ export function buildPrompt({ area, budgetLabel, levelLabel, provider, service, 
   lines.push("4. Compare com uma alternativa mais simples e uma mais completa.");
   lines.push("5. Termine com um primeiro passo pequeno, que eu consiga testar hoje.");
   lines.push("");
+  lines.push("Se você não puder abrir o site, diga isso em vez de supor preços ou limites.");
   lines.push(
     "Regras: não invente preços nem limites de plano. Se faltar informação, diga exatamente o que devo confirmar na página oficial do provedor."
   );

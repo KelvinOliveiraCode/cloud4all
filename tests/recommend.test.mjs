@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { recommend, BUDGETS, LEVELS, areaChoices } from "../js/engine/recommend.js";
+import { buildPrompt } from "../js/engine/prompt.js";
 
 const catalog = JSON.parse(
   readFileSync(new URL("../data/catalogo.json", import.meta.url), "utf8")
@@ -10,10 +11,10 @@ const catalog = JSON.parse(
 
 const services = catalog.servicos;
 
-test("catálogo: 124 serviços, 8 provedores, ids únicos", () => {
-  assert.equal(services.length, 124);
+test("catálogo: contagens coerentes e ids únicos", () => {
+  assert.equal(services.length, catalog.total);
   const providers = new Set(services.map((s) => s.provedor));
-  assert.equal(providers.size, 8);
+  assert.ok(providers.size >= 8);
   const ids = services.map((s) => s.id);
   assert.equal(new Set(ids).size, ids.length);
 });
@@ -78,10 +79,10 @@ test("provedor: filtro restringe ao provedor escolhido", () => {
   }
 });
 
-test("audit: trilha cumulativa começa em 124 e nunca cresce", () => {
+test("audit: trilha cumulativa começa no total e nunca cresce", () => {
   const result = recommend(catalog, { area: "site", budget: "baixo", level: "equilibrado" });
   assert.ok(result.audit.length >= 1);
-  assert.equal(result.audit[0].count, 124);
+  assert.equal(result.audit[0].count, services.length);
   for (let i = 1; i < result.audit.length; i++) {
     assert.ok(result.audit[i].count <= result.audit[i - 1].count, `trilha cresceu no passo ${i}`);
   }
@@ -100,4 +101,41 @@ test("áreas e níveis expõem escolhas válidas", () => {
   assert.ok(areas.length >= 7);
   assert.ok(BUDGETS.length === 4);
   assert.ok(LEVELS.length === 3);
+});
+
+test("dados: nenhuma gratuidade repete a regra antiga de 12 meses", () => {
+  for (const service of services) {
+    assert.ok(
+      !/12 meses grátis para conta nova/.test(service.gratuidade),
+      service.id + " ainda usa a regra antiga de 12 meses"
+    );
+  }
+});
+
+test("resumo: contagens batem com os arquivos de dados", () => {
+  const resumo = JSON.parse(readFileSync(new URL("../data/resumo.json", import.meta.url), "utf8"));
+  const glossario = JSON.parse(readFileSync(new URL("../data/glossario.json", import.meta.url), "utf8"));
+  const modulos = JSON.parse(readFileSync(new URL("../data/modulos.json", import.meta.url), "utf8"));
+  assert.equal(resumo.servicos, services.length);
+  assert.equal(resumo.provedores, new Set(services.map((s) => s.provedor)).size);
+  assert.equal(resumo.termos, glossario.termos.length);
+  assert.equal(resumo.modulos, modulos.itens.length);
+  assert.equal(resumo.gratisSempre, services.filter((s) => s.gratis === "sempre").length);
+  for (const area of resumo.areas) {
+    const real = services.filter((s) => s.areas.includes(area.id)).length;
+    assert.equal(area.count, real, "contagem errada para " + area.id);
+  }
+});
+
+test("prompt: convite para IA inclui o endereço do site", () => {
+  const prompt = buildPrompt({
+    area: "site",
+    budgetLabel: "até R$ 50 por mês",
+    levelLabel: "simples",
+    provider: "",
+    service: null,
+    catalog,
+  });
+  assert.ok(prompt.includes("https://kelvinoliveiracode.github.io/cloud4all/"));
+  assert.ok(prompt.includes("não puder abrir o site"));
 });

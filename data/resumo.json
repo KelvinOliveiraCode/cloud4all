@@ -1,0 +1,84 @@
+{
+  "snapshot": "nov/2026",
+  "servicos": 145,
+  "provedores": 16,
+  "termos": 102,
+  "modulos": 10,
+  "areas": [
+    {
+      "id": "site",
+      "nome": "Hospedar site",
+      "count": 19
+    },
+    {
+      "id": "app",
+      "nome": "Rodar app ou API",
+      "count": 53
+    },
+    {
+      "id": "banco",
+      "nome": "Hospedar banco de dados",
+      "count": 25
+    },
+    {
+      "id": "arquivos",
+      "nome": "Guardar arquivos",
+      "count": 17
+    },
+    {
+      "id": "dados",
+      "nome": "Analisar dados",
+      "count": 29
+    },
+    {
+      "id": "rede",
+      "nome": "Rede e entrega",
+      "count": 23
+    },
+    {
+      "id": "ia",
+      "nome": "Treinamento de IA",
+      "count": 14
+    },
+    {
+      "id": "qualquer",
+      "nome": "Qualquer um",
+      "count": 3
+    }
+  ],
+  "modulosDestaque": [
+    {
+      "id": "m1",
+      "numero": 1,
+      "titulo": "O que é nuvem",
+      "chamada": "Computador alugado, com alguém cuidando do prédio.",
+      "cartoes": 6,
+      "quiz": 3
+    },
+    {
+      "id": "m2",
+      "numero": 2,
+      "titulo": "Quanto custa e como se paga",
+      "chamada": "A fatura nasce do uso, não de um preço único.",
+      "cartoes": 6,
+      "quiz": 3
+    },
+    {
+      "id": "m3",
+      "numero": 3,
+      "titulo": "Onde ficam seus dados",
+      "chamada": "Região, zona e backup são três coisas diferentes.",
+      "cartoes": 6,
+      "quiz": 3
+    },
+    {
+      "id": "m4",
+      "numero": 4,
+      "titulo": "Segurança básica",
+      "chamada": "Senha longa, segunda verificação e menos permissão.",
+      "cartoes": 6,
+      "quiz": 3
+    }
+  ],
+  "gratisSempre": 64
+}

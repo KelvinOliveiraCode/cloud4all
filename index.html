@@ -8,6 +8,7 @@
 <meta name="description" content="Atlas aberto da nuvem em português: glossário com 96 termos, catálogo de 124 serviços com preço e gratuidade, recomendador com trilha visível e cursos oficiais.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f0e9">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cloud4All Brasil, atlas aberto da nuvem">
 <meta property="og:description" content="Entenda o vocabulário, compare serviços por preço e gratuidade e monte um prompt para a IA que você já usa.">
@@ -188,11 +189,12 @@
       </svg>
       <span>Catálogo</span>
     </a>
-    <a href="#/glossario" data-route="glossario">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
-        <path d="M4 6h16M4 12h10M4 18h13"/>
+    <a href="#/encontrar" data-route="encontrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/>
+        <path d="M15.5 8.5l-2 5-5 2 2-5Z"/>
       </svg>
-      <span>Glossário</span>
+      <span>Encontrar</span>
     </a>
     <button type="button" data-menu-open aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
@@ -204,5 +206,6 @@
 </div>
 
 <script type="module" src="js/app.js"></script>
+<script src="js/sw-register.js" defer></script>
 </body>
 </html>

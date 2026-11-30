@@ -17,6 +17,10 @@ async function load(name) {
   }
 }
 
+export function getResumo() {
+  return load("resumo");
+}
+
 export function getCatalog() {
   return load("catalogo");
 }

@@ -28,8 +28,8 @@ export default async function catalogoView(ctx) {
 
   const state = {
     query: ctx.query?.get("q") ?? "",
-    areas: new Set(ctx.query?.get("area") ? [ctx.query.get("area")] : []),
-    providers: new Set(ctx.query?.get("provedor") ? [ctx.query.get("provedor")] : []),
+    areas: new Set(ctx.query?.get("area") ? ctx.query.get("area").split(",").filter(Boolean) : []),
+    providers: new Set(ctx.query?.get("provedor") ? ctx.query.get("provedor").split(",").filter(Boolean) : []),
     gratuity: new Set(),
     complexity: new Set(),
     bands: new Set(),
@@ -277,8 +277,18 @@ export default async function catalogoView(ctx) {
     });
   }
 
+  function syncUrl() {
+    const params = new URLSearchParams();
+    if (state.query) params.set("q", state.query);
+    if (state.areas.size) params.set("area", [...state.areas].join(","));
+    if (state.providers.size) params.set("provedor", [...state.providers].join(","));
+    const suffix = params.toString();
+    history.replaceState(null, "", "#/catalogo" + (suffix ? "?" + suffix : ""));
+  }
+
   function render() {
     const results = filtered();
+    syncUrl();
     const shown = results.slice(0, state.visible);
 
     clear(grid);

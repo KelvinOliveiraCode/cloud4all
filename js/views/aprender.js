@@ -1,4 +1,4 @@
-import { h, icon, clear } from "../core/dom.js";
+import { h, icon, clear, tapFeedback } from "../core/dom.js";
 import { getModules } from "../core/data.js";
 import { getProgress, isDone, toggleDone } from "../core/store.js";
 import { viewHead, sectionHead } from "../ui/parts.js";
@@ -197,6 +197,7 @@ export async function moduloView(ctx) {
   };
 
   const quizBody = h("div", {});
+  const quizCopyState = h("p", { class: "copy-state", role: "status", "aria-live": "polite" });
   const quizBox = h(
     "section",
     { class: "quiz", "aria-labelledby": "quiz-title" },
@@ -238,8 +239,28 @@ export async function moduloView(ctx) {
               "Refazer",
               icon("refresh", 15)
             ),
+            h(
+              "button",
+              {
+                class: "btn btn--quiet",
+                type: "button",
+                onclick: async () => {
+                  const text = "Cloud4All: " + quizState.score + " de " + total + " corretas no módulo " + module.numero + ", " + module.titulo + ". " + window.location.href;
+                  try {
+                    await navigator.clipboard.writeText(text);
+                    quizCopyState.textContent = "Resultado copiado.";
+                  } catch {
+                    quizCopyState.textContent = "Não foi possível copiar.";
+                  }
+                  tapFeedback();
+                },
+              },
+              "Copiar resultado",
+              icon("copy", 15)
+            ),
             h("a", { class: "btn btn--solid", href: "#/aprender" }, "Voltar aos módulos", icon("arrow", 15))
-          )
+          ),
+          quizCopyState
         )
       );
       return;
@@ -269,6 +290,7 @@ export async function moduloView(ctx) {
               "aria-pressed": isSelected ? "true" : "false",
               onclick: () => {
                 if (quizState.checked) return;
+                tapFeedback();
                 quizState.selected = optionIndex;
                 renderQuiz();
               },

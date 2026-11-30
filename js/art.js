@@ -1,9 +1,12 @@
-// Arte vetorial de cada página. Traço fino, um acento, animação em CSS.
+// Cada cena e um diagrama: traço fino, um acento, no máximo uma animação contínua.
 
-const CLOUD = "M70 206a30 30 0 0 1 5-59 44 44 0 0 1 84-12 34 34 0 0 1 32 34 26 26 0 0 1-7 37Z";
+const CLOUD = "M-40 18C-53 18 -56 0 -44 -7C-44 -25 -26 -34 -11 -27C-3 -42 20 -42 28 -26C45 -26 52 -12 46 1C57 6 55 18 44 18Z";
 
-const OPEN = (title, body, extra = "") =>
-  `<svg class="art" viewBox="0 0 400 300" role="img" aria-label="${title}" ${extra}>${body}</svg>`;
+const LABEL = (x, y, text) =>
+  `<text x="${x}" y="${y}" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="10.5" letter-spacing="0.06em" fill="var(--ink-2)">${text}</text>`;
+
+const OPEN = (title, body) =>
+  `<svg class="art" viewBox="0 0 400 300" role="img" aria-label="${title}">${body}</svg>`;
 
 export function art(name) {
   return ART[name]?.() ?? ART.orbit();
@@ -12,212 +15,200 @@ export function art(name) {
 const ART = {
   orbit: () =>
     OPEN(
-      "Mapa do site: nuvem central ligada a três serviços",
+      "Nuvem central ligada a três serviços",
       `
-      <g transform="translate(9.5 -137) scale(1.5)">
+      <path class="art-faint" d="M148 110 110 96M252 110l38-14M200 148v70"/>
+      <g transform="translate(200 124)">
         <path class="art-line" d="${CLOUD}"/>
+        <circle class="art-dot art-pulse" cx="0" cy="-6" r="3.6"/>
       </g>
-      <circle class="art-dot art-pulse" cx="200" cy="106" r="4"/>
-      <path class="art-faint" d="M116 162 80 222m120 -52v66m124 -66 34 56"/>
-      <circle class="art-line" cx="72" cy="232" r="11"/>
-      <circle class="art-dot" cx="72" cy="232" r="3"/>
-      <circle class="art-line" cx="200" cy="244" r="11"/>
-      <circle class="art-dot" cx="200" cy="244" r="3"/>
-      <circle class="art-line" cx="328" cy="232" r="11"/>
-      <circle class="art-dot" cx="328" cy="232" r="3"/>
-      <path class="art-faint" d="M60 272h280"/>
-    `
+      <rect class="art-line art-paper" x="74" y="78" width="36" height="36" rx="4"/>
+      <path class="art-faint" d="M82 88h20M82 96h20M82 104h12"/>
+      <rect class="art-line art-paper" x="290" y="78" width="36" height="36" rx="4"/>
+      <circle class="art-faint" cx="308" cy="96" r="10"/>
+      <path class="art-faint" d="M298 96h20"/>
+      <rect class="art-line art-paper" x="182" y="218" width="36" height="36" rx="4"/>
+      <path class="art-faint" d="M190 228h20v12h-12l-6 5v-5h-2Z"/>
+      `
     ),
 
   layers: () =>
     OPEN(
-      "Três camadas empilhadas: banco, servidor e rede",
+      "Pilha de camadas: IaaS, PaaS e SaaS",
       `
-      <g class="art-float art-float--slow">
-        <rect class="art-faint" x="58" y="48" width="132" height="86" rx="10"/>
-        <ellipse class="art-faint" cx="124" cy="86" rx="15" ry="5.5"/>
-        <path class="art-faint" d="M109 86v18a15 5.5 0 0 0 30 0v-18"/>
-      </g>
-      <rect class="art-line art-paper" x="134" y="106" width="132" height="86" rx="10"/>
-      <rect class="art-line" x="182" y="128" width="36" height="30" rx="3"/>
-      <circle class="art-dot-soft" cx="192" cy="144" r="2.2"/>
-      <circle class="art-dot-soft" cx="201" cy="144" r="2.2"/>
-      <circle class="art-dot-soft" cx="210" cy="144" r="2.2"/>
-      <path class="art-line" d="M188 150h24"/>
-      <path class="art-faint" d="M148 136h18M148 152h12"/>
-      <rect class="art-line art-paper" x="210" y="164" width="132" height="86" rx="10"/>
-      <circle class="art-line" cx="276" cy="205" r="17"/>
-      <ellipse class="art-line" cx="276" cy="205" rx="7" ry="17"/>
-      <path class="art-line" d="M260 205h32"/>
-      <circle class="art-dot art-pulse" cx="276" cy="205" r="3.2"/>
-    `
+      <rect class="art-line art-paper" x="66" y="52" width="268" height="62" rx="6"/>
+      <rect class="art-faint" x="86" y="68" width="42" height="30" rx="3"/>
+      <path class="art-faint" d="M86 76h42M92 83h22M92 90h14"/>
+      <circle class="art-dot-soft" cx="91" cy="72" r="1.6"/>
+      <circle class="art-dot-soft" cx="97" cy="72" r="1.6"/>
+      ${LABEL(298, 89, "SaaS")}
+      <rect class="art-line art-paper" x="66" y="120" width="268" height="62" rx="6"/>
+      <rect class="art-faint" x="86" y="134" width="18" height="14" rx="2"/>
+      <rect class="art-faint" x="110" y="134" width="18" height="14" rx="2"/>
+      <path class="art-faint" d="M86 154h42"/>
+      ${LABEL(298, 157, "PaaS")}
+      <rect class="art-line art-paper" x="66" y="188" width="268" height="62" rx="6"/>
+      <rect class="art-faint" x="86" y="202" width="42" height="34" rx="3"/>
+      <path class="art-faint" d="M86 213h42M86 225h42"/>
+      <circle class="art-dot-soft" cx="92" cy="207.5" r="2"/>
+      <circle class="art-dot-soft" cx="92" cy="219.5" r="2"/>
+      ${LABEL(298, 225, "IaaS")}
+      <path class="art-accent" d="M352 238V76"/>
+      <path class="art-accent" d="M346 84l6-8 6 8"/>
+      `
     ),
 
   index: () =>
     OPEN(
       "Livro aberto com lupa sobre um termo",
       `
-      <path class="art-line" d="M96 88C140 70 180 82 200 94V210C180 198 140 186 96 204Z"/>
-      <path class="art-line" d="M304 88C260 70 220 82 200 94V210C220 198 260 186 304 204Z"/>
-      <path class="art-faint" d="M160 78v24l9-8 9 8V82"/>
-      <g class="art-float art-float--slow">
-        <path class="art-faint" d="M112 120h60M112 140h66M112 160h48M226 122h56M226 142h64M226 162h42"/>
-        <path class="art-accent" d="M226 112h50"/>
-        <circle class="art-line art-paper" cx="252" cy="116" r="17"/>
-        <circle class="art-dot art-pulse" cx="252" cy="116" r="3.2"/>
-        <path class="art-accent" d="M264 128l15 15"/>
-      </g>
-      <path class="art-faint" d="M84 246h232"/>
-    `
+      <path class="art-line art-paper" d="M92 84c34-10 72-6 108 10v124c-36-16-74-20-108-10Z"/>
+      <path class="art-line art-paper" d="M308 84c-34-10-72-6-108 10v124c36-16 74-20 108-10Z"/>
+      <path class="art-faint" d="M116 112h62M116 132h68M116 152h52M222 112h58M222 132h64M222 152h50"/>
+      <path class="art-accent" d="M234 132h52"/>
+      <circle class="art-line" cx="260" cy="132" r="21"/>
+      <circle class="art-faint" cx="260" cy="132" r="11"/>
+      <path class="art-line" d="M275 147l18 18"/>
+      <circle class="art-dot art-pulse" cx="260" cy="132" r="3.4"/>
+      `
     ),
 
   clouds: () =>
     OPEN(
-      "Nuvem pública, privada e híbrida",
+      "Nuvem pública, privada e híbrida com fronteiras visíveis",
       `
-      <g transform="translate(-40 -14) scale(1)">
-        <path class="art-line" d="${CLOUD}"/>
-        <path class="art-faint" d="M108 180 127 166l19 14"/>
-      </g>
-      <g class="art-float" transform="translate(73 -14) scale(1)">
-        <path class="art-line art-paper" d="${CLOUD}"/>
-        <circle class="art-dot" cx="108" cy="180" r="2.8"/>
-        <circle class="art-dot art-pulse" cx="127" cy="166" r="3.4"/>
-        <circle class="art-dot" cx="146" cy="180" r="2.8"/>
-      </g>
-      <g transform="translate(186 -14) scale(1)">
-        <path class="art-line" d="${CLOUD}"/>
-        <path class="art-accent" d="M120 166v-7a9 9 0 0 1 18 0v7"/>
-        <rect class="art-accent" x="116" y="166" width="26" height="18" rx="3"/>
-        <circle class="art-dot-soft" cx="129" cy="175" r="2.4"/>
-      </g>
-      <text x="87" y="230" font-size="11" text-anchor="middle" font-family="Archivo, Arial, sans-serif" fill="currentColor" opacity="0.65" letter-spacing="1">PÚBLICA</text>
-      <text x="200" y="230" font-size="11" text-anchor="middle" font-family="Archivo, Arial, sans-serif" fill="currentColor" opacity="0.65" letter-spacing="1">PRIVADA</text>
-      <text x="313" y="230" font-size="11" text-anchor="middle" font-family="Archivo, Arial, sans-serif" fill="currentColor" opacity="0.65" letter-spacing="1">HÍBRIDA</text>
-      <path class="art-line" d="M28 114h66m212 0h66"/>
-      <path class="art-faint" d="M60 258h280"/>
-    `
+      <path class="art-faint" d="M38 206V70a8 8 0 0 1 8-8h96a8 8 0 0 1 8 8v128a8 8 0 0 1-8 8H38v-16"/>
+      <g transform="translate(88 112) scale(.62)"><path class="art-line" d="${CLOUD}"/></g>
+      <path class="art-faint" d="M68 130 62 150M88 130v20M108 130l6 20"/>
+      <circle class="art-dot-soft" cx="62" cy="154" r="2.6"/>
+      <circle class="art-dot-soft" cx="88" cy="154" r="2.6"/>
+      <circle class="art-dot-soft" cx="108" cy="154" r="2.6"/>
+      ${LABEL(88, 190, "pública")}
+      <rect class="art-faint" x="144" y="62" width="112" height="144" rx="8"/>
+      <g transform="translate(200 112) scale(.62)"><path class="art-line" d="${CLOUD}"/></g>
+      <path class="art-faint" d="M192 144v-7a8 8 0 0 1 16 0v7"/>
+      <rect class="art-faint" x="189" y="144" width="22" height="16" rx="3"/>
+      ${LABEL(200, 190, "privada")}
+      <rect class="art-faint" x="256" y="62" width="112" height="144" rx="8"/>
+      <rect class="art-faint" x="264" y="94" width="48" height="48" rx="4"/>
+      <g transform="translate(288 118) scale(.4)"><path class="art-line" d="${CLOUD}"/></g>
+      <g transform="translate(338 118) scale(.4)"><path class="art-line" d="${CLOUD}"/></g>
+      <path class="art-faint" d="M304 134h16"/>
+      <circle class="art-dot art-pulse" cx="312" cy="134" r="3"/>
+      ${LABEL(312, 190, "híbrida")}
+      `
     ),
 
-  tiles: () =>
-    OPEN(
-      "Grade de serviços com um em destaque",
+  tiles: () => {
+    const cards = [];
+    for (let row = 0; row < 3; row++) {
+      for (let col = 0; col < 3; col++) {
+        if (row === 1 && col === 1) continue;
+        const x = 76 + col * 88;
+        const y = 62 + row * 66;
+        cards.push(`<rect class="art-faint" x="${x}" y="${y}" width="72" height="52" rx="5"/>`);
+        cards.push(`<circle class="art-dot-soft" cx="${x + 12}" cy="${y + 13}" r="2.4"/>`);
+        cards.push(`<path class="art-faint" d="M${x + 12} ${y + 30}h40M${x + 12} ${y + 39}h26"/>`);
+      }
+    }
+    return OPEN(
+      "Grade do catálogo com um serviço selecionado",
       `
-      <g class="art-faint">
-        <rect x="68" y="64" width="72" height="58" rx="8"/>
-        <rect x="156" y="64" width="72" height="58" rx="8"/>
-        <rect x="244" y="64" width="72" height="58" rx="8"/>
-        <rect x="68" y="136" width="72" height="58" rx="8"/>
-        <rect x="244" y="136" width="72" height="58" rx="8"/>
-        <rect x="68" y="208" width="72" height="58" rx="8"/>
-        <rect x="156" y="208" width="72" height="58" rx="8"/>
-        <rect x="244" y="208" width="72" height="58" rx="8"/>
-        <circle cx="80" cy="78" r="2.2"/>
-        <circle cx="168" cy="78" r="2.2"/>
-        <circle cx="256" cy="78" r="2.2"/>
-        <circle cx="80" cy="224" r="2.2"/>
-        <circle cx="168" cy="224" r="2.2"/>
-        <circle cx="256" cy="224" r="2.2"/>
-      </g>
-      <g class="art-float">
-        <rect class="art-soft art-accent" x="156" y="136" width="72" height="58" rx="8"/>
-        <path class="art-accent art-draw" d="M180 166l10 10 20-20"/>
-      </g>
-      <circle class="art-dot art-pulse" cx="280" cy="110" r="3.2"/>
-    `
-    ),
+      ${cards.join("")}
+      <rect class="art-line art-soft" x="164" y="128" width="72" height="52" rx="5"/>
+      <circle class="art-dot-soft" cx="176" cy="141" r="2.4"/>
+      <path class="art-faint" d="M176 158h40M176 167h26"/>
+      <path class="art-accent art-draw" d="M204 148l8 8 14-16"/>
+      `
+    );
+  },
 
   path: () =>
     OPEN(
-      "Trilha de perguntas até o pin de mapa",
+      "Quatro perguntas até um destino no mapa",
       `
-      <path class="art-faint art-dash" d="M56 238C120 236 140 198 178 184C222 168 268 144 332 86"/>
-      <circle class="art-line art-paper" cx="92" cy="228" r="16"/>
-      <text x="92" y="233" font-size="15" text-anchor="middle" font-family="Georgia, serif" fill="currentColor" opacity="0.75">?</text>
-      <circle class="art-line art-paper" cx="176" cy="182" r="16"/>
-      <text x="176" y="187" font-size="15" text-anchor="middle" font-family="Georgia, serif" fill="currentColor" opacity="0.75">?</text>
-      <circle class="art-line art-paper" cx="258" cy="136" r="16"/>
-      <text x="258" y="141" font-size="15" text-anchor="middle" font-family="Georgia, serif" fill="currentColor" opacity="0.75">?</text>
-      <g class="art-float">
-        <path class="art-accent" d="M332 24c-15 0-26 11-26 25 0 19 26 37 26 37s26-18 26-37c0-14-11-25-26-25Z"/>
-        <circle class="art-paper" cx="332" cy="49" r="10"/>
-        <circle class="art-dot art-pulse" cx="332" cy="49" r="4"/>
-      </g>
-      <circle class="art-dot-soft" cx="56" cy="238" r="3"/>
-    `
+      <path class="art-faint art-dash" d="M68 238C112 234 126 204 152 190C182 174 204 156 236 142C268 128 292 110 318 94C334 84 344 76 350 80"/>
+      <circle class="art-dot-soft" cx="68" cy="238" r="3"/>
+      ${[[68, 238], [152, 190], [236, 142], [318, 94]].map(([x, y]) => `<circle class="art-line art-paper" cx="${x}" cy="${y}" r="16"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="var(--ink-2)">?</text>`).join("")}
+      <path class="art-accent art-paper" d="M350 34c-11 0-19 8-19 18 0 13 19 28 19 28s19-15 19-28c0-10-8-18-19-18Z"/>
+      <circle class="art-dot-soft" cx="350" cy="52" r="3.4"/>
+      `
     ),
 
   steps: () =>
     OPEN(
-      "Escada de progresso com bandeira no topo",
+      "Escada de aprendizado com uma meta no topo",
       `
-      <path class="art-faint" d="M56 276h304"/>
-      <path class="art-line" d="M64 248h60v-42h60v-42h62v-42h64"/>
+      <path class="art-faint" d="M56 250h288"/>
+      <path class="art-line" d="M60 242h56v-40h56v-40h56v-40h56v-40h56"/>
+      <circle class="art-dot-soft" cx="88" cy="234" r="3"/>
+      <circle class="art-dot-soft" cx="144" cy="194" r="3"/>
+      <circle class="art-dot-soft" cx="200" cy="154" r="3"/>
+      <circle class="art-dot-soft" cx="256" cy="114" r="3"/>
+      <path class="art-line" d="M328 82V34"/>
       <g class="art-float art-float--slow">
-        <path class="art-soft art-accent" d="M310 64h34l-8 10 8 10h-34Z"/>
+        <path class="art-soft art-accent" d="M328 34h36l-9 11 9 11h-36Z"/>
       </g>
-      <path class="art-line" d="M310 122V64"/>
-      <circle class="art-dot art-pulse" cx="344" cy="80" r="3"/>
-      <circle class="art-dot-soft" cx="94" cy="248" r="2.6"/>
-      <circle class="art-dot" cx="186" cy="206" r="3"/>
-      <path class="art-faint" d="M248 164h46"/>
-    `
+      `
     ),
 
   prompt: () =>
     OPEN(
-      "Janela de chat com pergunta e resposta",
+      "Pergunta no chat e resposta com checklist",
       `
-      <rect class="art-line" x="76" y="60" width="248" height="176" rx="10"/>
-      <path class="art-faint" d="M76 88h248"/>
-      <circle class="art-dot-soft" cx="92" cy="74" r="2.6"/>
-      <circle class="art-dot-soft" cx="104" cy="74" r="2.6"/>
+      <rect class="art-line art-paper" x="48" y="58" width="152" height="66" rx="12"/>
+      <path class="art-line art-paper" d="M78 124l-6 16 24-16Z"/>
+      <circle class="art-dot-soft" cx="86" cy="91" r="3"/>
+      <circle class="art-dot-soft" cx="102" cy="91" r="3"/>
+      <circle class="art-dot-soft" cx="118" cy="91" r="3"/>
+      <path class="art-faint" d="M138 91h44"/>
       <g class="art-float art-float--slow">
-        <rect class="art-line art-paper" x="98" y="112" width="112" height="34" rx="10"/>
-        <circle class="art-dot" cx="140" cy="129" r="2.6"/>
-        <circle class="art-dot art-pulse" cx="154" cy="129" r="2.6"/>
-        <circle class="art-dot" cx="168" cy="129" r="2.6"/>
+        <rect class="art-line art-paper" x="180" y="146" width="172" height="98" rx="12"/>
+        <path class="art-line art-paper" d="M324 244l6 16-24-16Z"/>
+        <rect class="art-faint" x="196" y="166" width="13" height="13" rx="2"/>
+        <path class="art-accent" d="M198 172.5l3.5 3.5 7-8"/>
+        <path class="art-faint" d="M218 173h114"/>
+        <rect class="art-faint" x="196" y="194" width="13" height="13" rx="2"/>
+        <path class="art-accent" d="M198 200.5l3.5 3.5 7-8"/>
+        <path class="art-faint" d="M218 201h96"/>
+        <rect class="art-faint" x="196" y="222" width="13" height="13" rx="2"/>
+        <path class="art-accent" d="M198 228.5l3.5 3.5 7-8"/>
+        <path class="art-faint" d="M218 229h104"/>
       </g>
-      <rect class="art-line art-paper" x="192" y="164" width="112" height="34" rx="10"/>
-      <path class="art-faint" d="M210 176h66M210 184h44"/>
-      <path class="art-accent" d="M286 170v22"/>
-      <path class="art-faint" d="M98 218h186"/>
-      <path class="art-accent" d="M292 210v16"/>
-    `
+      `
     ),
 
   contours: () =>
     OPEN(
-      "Mapa com curvas de nível e lupa conferindo",
+      "Mapa com curvas de nível e lupa de conferência",
       `
+      <path class="art-faint" d="M92 148c6-48 44-82 88-80 42 2 76 34 78 76 2 42-32 74-74 76-44 2-84-28-92-72Z"/>
+      <path class="art-line" d="M118 148c5-34 30-58 64-57 32 1 58 25 59 57 1 32-24 56-56 57-34 1-66-25-67-57Z"/>
+      <path class="art-faint" d="M144 148c4-22 20-38 42-37 22 1 38 17 39 38 1 21-16 37-38 38-22 1-44-17-43-39Z"/>
+      <path class="art-faint" d="M56 224C116 204 174 180 238 132"/>
+      <circle class="art-dot-soft" cx="238" cy="132" r="3"/>
+      <path class="art-faint" d="M344 64V36m0 0-6 10h12Z"/>
       <g class="art-float art-float--slow">
-        <circle class="art-faint" cx="168" cy="142" r="64"/>
-        <circle class="art-line" cx="168" cy="142" r="44"/>
-        <circle class="art-line" cx="168" cy="142" r="26"/>
-        <circle class="art-dot art-pulse" cx="168" cy="118" r="3.6"/>
+        <circle class="art-accent" cx="272" cy="194" r="25"/>
+        <circle class="art-faint" cx="272" cy="194" r="14"/>
+        <path class="art-line" d="M290 212l26 26"/>
+        <circle class="art-dot-soft" cx="272" cy="194" r="2.6"/>
       </g>
-      <path class="art-faint" d="M330 94V66m0 0-7 11h14"/>
-      <g class="art-float">
-        <circle class="art-accent" cx="268" cy="196" r="26"/>
-        <circle class="art-dot" cx="260" cy="188" r="3.6"/>
-        <path class="art-accent" d="M287 214l26 26"/>
-      </g>
-      <path class="art-faint" d="M74 246h104"/>
-    `
+      `
     ),
 
   broken: () =>
     OPEN(
-      "Janela de navegador danificada com interrogação",
+      "Página quebrada com interrogação",
       `
-      <path class="art-line art-paper" d="M70 64h260v168l-26 10-26-10-26 10-26-10-26 10-26-10-26 10-26-10-26 10-26-10Z"/>
-      <path class="art-faint" d="M70 92h260"/>
-      <circle class="art-dot-soft" cx="84" cy="78" r="2.6"/>
-      <circle class="art-dot-soft" cx="98" cy="78" r="2.6"/>
-      <path class="art-accent art-draw" d="M252 104l22 18-13 11 19 15"/>
-      <text x="200" y="196" font-size="58" text-anchor="middle" font-family="Georgia, serif" fill="currentColor">?</text>
-      <circle class="art-dot art-pulse" cx="246" cy="196" r="3.2"/>
-    `
+      <path class="art-line art-paper" d="M66 58h268v170l-24 12 -22 -12 -24 12 -22 -12 -24 12 -22 -12 -24 12 -22 -12 -24 12 -22 -12 -24 12 -22 -12 -24 12 -14 -12Z"/>
+      <path class="art-faint" d="M66 86h268"/>
+      <circle class="art-dot-soft" cx="82" cy="72" r="2.6"/>
+      <circle class="art-dot-soft" cx="96" cy="72" r="2.6"/>
+      <circle class="art-dot-soft" cx="110" cy="72" r="2.6"/>
+      <path class="art-accent art-draw" d="M296 96l-22 24 18 14-28 28"/>
+      <text x="186" y="206" text-anchor="middle" font-family="Georgia, serif" font-size="76" fill="var(--ink-2)">?</text>
+      `
     ),
 };
 
