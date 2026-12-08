@@ -2249,3 +2249,6 @@
   .glossary-count { max-width: 100%; }
   .module-rail { max-width: 100vw; overscroll-behavior-inline: contain; }
 }
+
+html,body,.view,.site-main,.shell,.section,.module-rail,.glossary-tools,.glossary-tools-inner,.glossary-count{max-width:100vw;min-width:0}
+html,body{overflow-x:clip!important}
