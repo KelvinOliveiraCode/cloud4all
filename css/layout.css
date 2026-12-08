@@ -169,7 +169,7 @@ html[data-theme="dark"] .theme-button .icon-moon {
   height: 18px;
 }
 
-/* menu — painel dropdown flutuante ancorado no header */
+/* menu, painel dropdown flutuante ancorado no header */
 .menu {
   position: fixed;
   top: calc(var(--header-h) + 10px);

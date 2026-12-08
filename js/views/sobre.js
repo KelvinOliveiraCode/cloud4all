@@ -246,7 +246,7 @@ export default async function sobreView() {
             { class: "text-link", href: "https://kelvinoliveiracode.github.io/cloud4all/", target: "_blank", rel: "noopener noreferrer" },
             "https://kelvinoliveiracode.github.io/cloud4all/"
           ),
-          ". Acesso em: 08 dez. 2026. DOI: a depositar no Zenodo."
+          ". Acesso em: 08 dez. 2026."
         )
       )
     ),

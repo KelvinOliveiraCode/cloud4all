@@ -767,7 +767,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--s-3);
-  min-height: 38px;
+  min-height: 44px;
   padding: 6px 0;
   font-size: 0.82rem;
   color: var(--ink-2);
@@ -1053,7 +1053,7 @@
 }
 
 .sort-wrap .select {
-  min-height: 38px;
+  min-height: 44px;
   padding: 6px 36px 6px 10px;
   font-size: 0.76rem;
   background-position: calc(100% - 16px) 18px, calc(100% - 11px) 18px;
@@ -1278,7 +1278,7 @@
 .compare-tray .btn {
   border-color: var(--paper);
   color: var(--paper);
-  min-height: 38px;
+  min-height: 44px;
   padding: 6px 14px;
   font-size: 0.72rem;
 }
@@ -1668,7 +1668,7 @@
 
 .course-row > a {
   width: 38px;
-  height: 38px;
+  height: 44px;
   display: grid;
   place-items: center;
   justify-self: end;

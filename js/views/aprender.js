@@ -24,7 +24,7 @@ export async function aprenderView() {
     "div",
     { class: "view" },
     viewHead({
-      title: h("span", {}, "Seis módulos para parar de adivinhar."),
+      title: h("span", {}, `${modules.length} módulos para parar de adivinhar.`),
       lede: "Cada módulo tem uma leitura curta, cartões independentes e três perguntas. O progresso fica salvo neste navegador.",
       art: art("layers"),
     }),
@@ -126,7 +126,7 @@ export async function aprenderView() {
         h(
           "div",
           { class: "od-fill" },
-          h("h2", { class: "display", style: { "font-size": "var(--step-2)" } }, "Terminou os seis?"),
+          h("h2", { class: "display", style: { "font-size": "var(--step-2)" } }, `Terminou os ${modules.length}?`),
           h(
             "p",
             { class: "prose", style: { "margin-top": "8px" } },
@@ -138,7 +138,7 @@ export async function aprenderView() {
     )
   );
 
-  return { node, title: "Aprender nuvem em seis módulos" };
+  return { node, title: `Aprender nuvem em ${modules.length} módulos` };
 }
 
 function myth(tag, title, text) {
