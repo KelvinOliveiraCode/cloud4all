@@ -1,7 +1,7 @@
 import { h } from "../core/dom.js";
 
 const SELFEVOPI_URL = "https://kelvinoliveiracode.github.io/SelfEvoPI-site/";
-const SELFEVOPI_SUMMARY = "O SelfEvoPI é uma CLI para agentes de código com roteamento, memória, testes de regressão e sandbox no Windows. Destina-se a quem programa com esses agentes e precisa verificar mudanças antes de promovê-las.";
+const SELFEVOPI_SUMMARY = "Conheça também o SelfEvoPI, uma harness agnóstica e agêntica que se ajusta ao sistema, à tarefa e à situação. Ela organiza o trabalho de agentes de IA para que evoluam com a experiência, com engenharia e arquitetura voltadas ao desempenho.";
 const PANEL_ID = "selfevopi-panel";
 
 function markPair() {
@@ -49,9 +49,8 @@ export function mountSelfEvoPI(target = document.body) {
 
   toggle = h(
     "button",
-    { type: "button", class: "selfevopi-toggle", "aria-expanded": "false", "aria-controls": PANEL_ID, onclick: () => setOpen(!isOpen) },
+    { type: "button", class: "selfevopi-toggle", "aria-label": "Conheça o SelfEvoPI", "aria-expanded": "false", "aria-controls": PANEL_ID, onclick: () => setOpen(!isOpen) },
     ...markPair(),
-    h("span", { text: "SelfEvoPI" }),
   );
 
   widget = h("div", { class: "selfevopi-widget" }, panel, toggle);
