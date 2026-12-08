@@ -2241,7 +2241,6 @@
 
 /* sem enfeite visual: o conteúdo carrega a composição */
 .field-canvas{display:none}
-.hero-art,.view-head-art{display:none}
 
 @media (max-width: 720px) {
   .glossary-tools-inner { grid-template-columns: minmax(0, 1fr); }
