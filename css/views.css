@@ -2242,3 +2242,10 @@
 /* sem enfeite visual: o conteúdo carrega a composição */
 .field-canvas{display:none}
 .hero-art,.view-head-art{display:none}
+
+@media (max-width: 720px) {
+  .glossary-tools-inner { grid-template-columns: minmax(0, 1fr); }
+  .glossary-tools .chip-row { flex-wrap: wrap; }
+  .glossary-count { max-width: 100%; }
+  .module-rail { max-width: 100vw; overscroll-behavior-inline: contain; }
+}
