@@ -416,7 +416,7 @@ html[data-theme="dark"] .theme-button .icon-moon {
 .footer-col a {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 44px;
   font-size: var(--step--1);
   color: var(--ink-2);
   text-decoration: none;
@@ -437,6 +437,9 @@ html[data-theme="dark"] .theme-button .icon-moon {
 }
 
 .footer-credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--accent);
   text-decoration: none;
 }
