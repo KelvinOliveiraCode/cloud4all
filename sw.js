@@ -1,4 +1,4 @@
-const VERSION = "c4a-v24";
+const VERSION = "c4a-v25";
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest",
   "./css/primitives.css", "./css/tokens.css", "./css/base.css", "./css/layout.css",
@@ -37,12 +37,12 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(request).then((hit) => hit || fetch(request).then((response) => {
+    fetch(request).then((response) => {
       if (response.ok) {
         const copy = response.clone();
         caches.open(VERSION).then((cache) => cache.put(request, copy));
       }
       return response;
-    }).catch(() => caches.match("./index.html")))
+    }).catch(() => caches.match(request).then((hit) => hit || caches.match("./index.html")))
   );
 });

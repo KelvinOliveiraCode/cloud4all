@@ -1208,8 +1208,8 @@
 }
 
 .icon-btn-sm {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border: 1px solid var(--rule-strong);
@@ -1600,6 +1600,9 @@
 }
 
 .platform a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--f-display);
   font-size: var(--step-1);
   text-decoration: none;
@@ -2251,3 +2254,5 @@
 
 html,body,.view,.site-main,.shell,.section,.module-rail,.glossary-tools,.glossary-tools-inner,.glossary-count{max-width:100vw;min-width:0}
 html,body{overflow-x:clip!important}
+
+.alpha button{min-height:44px}
