@@ -1,6 +1,6 @@
 import { h, icon, clear, tapFeedback } from "../core/dom.js";
 import { getModules } from "../core/data.js";
-import { getProgress, isDone, toggleDone } from "../core/store.js";
+import { getProgress, isDone, toggleDone, doneLabel, lastDoneLabel } from "../core/store.js";
 import { viewHead, sectionHead } from "../ui/parts.js";
 import { art } from "../art.js";
 
@@ -56,7 +56,8 @@ export async function aprenderView() {
           progressText
         ),
         h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(percent), "aria-label": "Módulos concluídos" }, progressBar),
-        h("p", {}, percent === 0 ? "Nenhum módulo concluído ainda. Comece pelo primeiro." : `${percent}% do caminho. O progresso fica salvo neste navegador.`)
+        h("p", {}, percent === 0 ? "Nenhum módulo concluído ainda. Comece pelo primeiro." : `${percent}% do caminho. O progresso fica salvo neste navegador.`),
+        lastDoneLabel() ? h("p", {}, lastDoneLabel() + ". O registro fica neste navegador.") : null
       )
     ),
 
@@ -376,7 +377,8 @@ export async function moduloView(ctx) {
         { class: "module-aside" },
         h("p", { class: "folio" }, `${module.cartoes.length} cartões · ${module.quiz.length} perguntas`),
         h("p", {}, "Leia os cartões na ordem que quiser. O quiz serve para checar o essencial, não para dar nota."),
-        doneButton
+        doneButton,
+        doneLabel(module.id) ? h("p", { class: "folio" }, doneLabel(module.id)) : null
       )
     ),
 

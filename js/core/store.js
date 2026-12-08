@@ -75,13 +75,42 @@ export function isDone(moduleId) {
   return getProgress().includes(moduleId);
 }
 
+export function getProgressLog() {
+  const value = store.get("progressLog", []);
+  return Array.isArray(value)
+    ? value.filter((entry) => entry && typeof entry.id === "string" && typeof entry.at === "string")
+    : [];
+}
+
+export function doneAt(moduleId) {
+  return getProgressLog().find((entry) => entry.id === moduleId)?.at ?? null;
+}
+
+export function doneLabel(moduleId) {
+  const at = doneAt(moduleId);
+  if (!at) return "";
+  const date = new Date(at);
+  if (Number.isNaN(date.getTime())) return "";
+  return "Concluído em " + new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" }).format(date);
+}
+
+export function lastDoneLabel() {
+  const entries = getProgressLog().slice().sort((a, b) => b.at.localeCompare(a.at));
+  if (!entries.length) return "";
+  const date = new Date(entries[0].at);
+  if (Number.isNaN(date.getTime())) return "";
+  return "Último módulo concluído em " + new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" }).format(date);
+}
+
 export function toggleDone(moduleId) {
-  const current = getProgress();
-  const next = current.includes(moduleId)
-    ? current.filter((id) => id !== moduleId)
-    : [...current, moduleId];
-  store.set("progress", next);
-  return next;
+  const entries = getProgressLog().filter((entry) => entry.id !== moduleId);
+  if (!getProgressLog().some((entry) => entry.id === moduleId)) {
+    entries.push({ id: moduleId, at: new Date().toISOString() });
+  }
+  store.set("progressLog", entries);
+  const ids = entries.map((entry) => entry.id);
+  store.set("progress", ids);
+  return ids;
 }
 
 export function getCompare() {
@@ -128,5 +157,5 @@ export function takeSeed() {
 }
 
 export function clearAll() {
-  for (const key of ["theme", "progress", "compare"]) store.remove(key);
+  for (const key of ["theme", "progress", "progressLog", "compare"]) store.remove(key);
 }
