@@ -1,4 +1,4 @@
-const VERSION = "c4a-v22";
+const VERSION = "c4a-v23";
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest",
   "./css/primitives.css", "./css/tokens.css", "./css/base.css", "./css/layout.css",
