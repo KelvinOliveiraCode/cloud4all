@@ -40,7 +40,7 @@ export default async function encontrarView(ctx) {
         return h(
           "div",
           { class: classes.join(" ") },
-          h("span", {}, String(position + 1).padStart(2, "0")),
+          
           h("b", {}, label)
         );
       })
@@ -207,8 +207,7 @@ export default async function encontrarView(ctx) {
               }
             },
           },
-          state.step === 3 ? "Ver recomendação" : "Continuar",
-          icon("arrow", 15)
+          state.step === 3 ? "Ver recomendação" : "Continuar"
         )
       )
     );
@@ -246,7 +245,7 @@ export default async function encontrarView(ctx) {
       "Gratuidade: " + gratuityLabel(top),
       "Complexidade: " + top.complexidade + "/5",
       "Trilha: " + state.result.audit.map((entry) => entry.label + " " + entry.count).join(" > "),
-      "Retrato " + catalog.snapshot + ". Confira na página oficial.",
+      "Retrato 30 de novembro de 2026. Confira na página oficial.",
       window.location.href,
     ].join("\n");
     try {
@@ -277,7 +276,7 @@ export default async function encontrarView(ctx) {
               h("strong", {}, "Uma saída honesta: "),
               `subir o orçamento para ${result.suggestion.budget.label} abre ${result.suggestion.count} ${result.suggestion.count === 1 ? "serviço" : "serviços"} nesta mesma área.`
             )
-          : null,
+          : "",
         h(
           "div",
           { class: "btn-row", style: { "margin-top": "24px" } },
@@ -293,10 +292,9 @@ export default async function encontrarView(ctx) {
                     finish();
                   },
                 },
-                `Tentar ${result.suggestion.budget.label}`,
-                icon("arrow", 15)
+                `Tentar ${result.suggestion.budget.label}`
               )
-            : null,
+            : "",
           h(
             "button",
             {
@@ -323,7 +321,6 @@ export default async function encontrarView(ctx) {
         h(
           "div",
           { class: "result-pick" },
-          h("p", { class: "pick-label" }, "Ponto de partida"),
           h("p", { class: "pick-provider" }, top.provedor),
           h("h2", {}, top.nome),
           h("p", {}, top.frase),
@@ -381,7 +378,7 @@ export default async function encontrarView(ctx) {
                 h(
                   "li",
                   {},
-                  h("span", {}, String(position + 1).padStart(2, "0")),
+                  
                   h("span", {}, `${entry.label}`),
                   h("b", {}, String(entry.count))
                 )
@@ -417,7 +414,7 @@ export default async function encontrarView(ctx) {
               )
             )
           )
-        : null,
+        : "",
 
       h(
         "div",
@@ -457,8 +454,7 @@ export default async function encontrarView(ctx) {
     "div",
     { class: "view" },
     viewHead({
-      folio: "Encontrar",
-      title: h("span", {}, "Quatro perguntas. ", h("em", {}, "Uma trilha aberta"), "."),
+      title: h("span", {}, "Quatro perguntas. Uma trilha aberta."),
       lede: "A recomendação não é uma caixa-preta. Cada filtro mostra quantos serviços sobraram e por quê.",
       art: art("path"),
     }),

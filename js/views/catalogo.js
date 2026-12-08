@@ -210,8 +210,7 @@ export default async function catalogoView(ctx) {
         h(
           "button",
           { class: "btn btn--solid", type: "button", onclick: () => dialog.close() },
-          "Ver resultados",
-          icon("arrow", 15)
+          "Ver resultados"
         )
       )
     );
@@ -544,8 +543,7 @@ export default async function catalogoView(ctx) {
       "div",
       { class: "catalog-head" },
       viewHead({
-        folio: "Catálogo",
-        title: h("span", {}, "Todo o catálogo, ", h("em", {}, "sem vitrine paga"), "."),
+        title: h("span", {}, "Todo o catálogo, sem vitrine paga."),
         lede: `${index.total} serviços de ${index.providers.length} provedores. Filtre por área, preço, gratuidade e complexidade. Compare até três.`,
         art: art("tiles"),
       }),

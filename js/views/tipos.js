@@ -13,8 +13,7 @@ export default async function tiposView() {
         "div",
         { class: "col-7" },
         viewHead({
-          folio: "Tipos de nuvem",
-          title: h("span", {}, "Não existe nuvem melhor. Existe ", h("em", {}, "decisão mais honesta"), "."),
+          title: h("span", {}, "Não existe nuvem melhor. Existe decisão mais honesta."),
           lede: "Pública, privada e híbrida não são níveis de qualidade. São arranjos diferentes de controle, custo e responsabilidade.",
         })
       ),
@@ -40,7 +39,6 @@ export default async function tiposView() {
       "section",
       { class: "section" },
       sectionHead({
-        folio: "Modelo Pública",
         title: "Nuvem pública",
         text: "Capacidade compartilhada, contratada por uso e operada por um provedor externo.",
       }),
@@ -84,7 +82,6 @@ export default async function tiposView() {
       "section",
       { class: "section" },
       sectionHead({
-        folio: "Modelo Privada",
         title: "Nuvem privada",
         text: "Infraestrutura dedicada a uma organização, no próprio prédio ou em um data center alugado.",
       }),
@@ -128,7 +125,6 @@ export default async function tiposView() {
       "section",
       { class: "section" },
       sectionHead({
-        folio: "Modelo Híbrida",
         title: "Nuvem híbrida",
         text: "Parte dentro, parte fora, com integração entre os dois lados.",
       }),
@@ -172,7 +168,6 @@ export default async function tiposView() {
       "section",
       { class: "section" },
       sectionHead({
-        folio: "Comparação",
         title: "Lado a lado, sem adjetivo.",
         text: "A mesma pergunta aplicada aos três modelos. Nenhuma coluna vence em tudo.",
       }),
@@ -221,23 +216,22 @@ export default async function tiposView() {
           h(
             "div",
             { class: "principle-list", style: { "margin-top": "24px" } },
-            principle("01", "A lei exige que os dados fiquem em algum lugar específico?", "Se sim, a região e o modelo vêm antes do preço. Residência de dados não é detalhe de contrato."),
-            principle("02", "Alguém do time consegue cuidar de servidor fora do horário?", "Se não, nuvem privada vira dívida operacional. Melhor alugar capacidade e manter o time pequeno."),
-            principle("03", "A carga é previsível ou explode em alguns dias?", "Carga estável aceita reserva e planejamento. Picos pedem elasticidade e cobrança por uso."),
-            principle("04", "Quanto custa errar a escolha?", "Se a resposta for pouco, comece pequeno e aprenda. Se for muito, faça um piloto com dados reais antes de migrar.")
+            principle("A lei exige que os dados fiquem em algum lugar específico?", "Se sim, a região e o modelo vêm antes do preço. Residência de dados não é detalhe de contrato."),
+            principle("Alguém do time consegue cuidar de servidor fora do horário?", "Se não, nuvem privada vira dívida operacional. Melhor alugar capacidade e manter o time pequeno."),
+            principle("A carga é previsível ou explode em alguns dias?", "Carga estável aceita reserva e planejamento. Picos pedem elasticidade e cobrança por uso."),
+            principle("Quanto custa errar a escolha?", "Se a resposta for pouco, comece pequeno e aprenda. Se for muito, faça um piloto com dados reais antes de migrar.")
           )
         ),
         h(
           "aside",
           { class: "about-aside" },
-          h("p", { class: "eyebrow" }, "Nota honesta"),
           h(
             "p",
             {},
             "Multicloud é usar mais de um provedor ao mesmo tempo. Pode reduzir dependência, mas não é sinônimo de resiliência: duas contas mal configuradas continuam sendo um ponto único de falha."
           ),
-          h("a", { class: "text-link", href: "#/glossario" }, "Ver termos de modelos", icon("arrow", 15)),
-          h("a", { class: "text-link", href: "#/catalogo" }, "Filtrar serviços por área", icon("arrow", 15))
+          h("a", { class: "text-link", href: "#/glossario" }, "Ver termos de modelos"),
+          h("a", { class: "text-link", href: "#/catalogo" }, "Filtrar serviços por área")
         )
       )
     ),
@@ -274,11 +268,10 @@ function row(criterion, a, b, c) {
   );
 }
 
-function principle(num, title, text) {
+function principle(title, text) {
   return h(
     "article",
     { class: "principle" },
-    h("span", {}, num),
     h("div", {}, h("h3", {}, title), h("p", {}, text))
   );
 }

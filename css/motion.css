@@ -292,10 +292,25 @@
     opacity: 0.35;
   }
 
-  [data-reveal],
-  .reveal-group > * {
+  .view-enter {
+    animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  [data-reveal],
+  [data-reveal].is-revealed,
+  .reveal-group > *,
+  .reveal-group.is-revealed > * {
+    animation: none;
+    transition: none;
+    transition-delay: 0ms;
+    opacity: 1;
+    transform: none;
+  }
+
+  .site-header {
+    transition: none;
   }
 
   .art-dash,

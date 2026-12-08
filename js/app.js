@@ -5,6 +5,7 @@ import { h, icon, qs, qsa } from "./core/dom.js";
 import { getTheme, applyTheme, toggleTheme } from "./core/store.js";
 import { startField } from "./ui/particles.js";
 import { observeReveals } from "./ui/reveal.js";
+import { mountSelfEvoPI } from "./ui/selfevopi.js";
 
 import inicioView from "./views/inicio.js";
 import { aprenderView, moduloView } from "./views/aprender.js";
@@ -283,6 +284,7 @@ function boot() {
 
   window.addEventListener("hashchange", renderRoute);
   renderRoute();
+  mountSelfEvoPI();
 }
 
 if (document.readyState === "loading") {

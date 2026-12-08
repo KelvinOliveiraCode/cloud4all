@@ -197,8 +197,7 @@ export default async function cursosView() {
     "div",
     { class: "view" },
     viewHead({
-      folio: "Cursos",
-      title: h("span", {}, "Estudar de graça, ", h("em", {}, "pagar só o exame"), "."),
+      title: h("span", {}, "Estudar de graça, pagar só o exame."),
       lede: `${items.length} caminhos em ${platforms.length} plataformas oficiais. Trilhas e cursos abertos ficam separados das certificações pagas, para você não confundir uma coisa com a outra.`,
       art: art("steps"),
     }),
@@ -207,7 +206,6 @@ export default async function cursosView() {
       "section",
       { class: "section" },
       sectionHead({
-        folio: "Plataformas",
         title: "Onde o material oficial mora.",
         text: "Cada provedor mantém o próprio acervo. Nenhum link passa por intermediário.",
       }),
@@ -240,7 +238,6 @@ export default async function cursosView() {
       "section",
       { class: "section" },
       sectionHead({
-        folio: "Lista",
         title: "Trilha, curso ou certificação?",
         text: "Trilha é sequência de conteúdo. Curso é aula. Certificação é o exame que você paga para fazer.",
       }),
@@ -259,7 +256,6 @@ export default async function cursosView() {
           "section",
           { class: "section" },
           sectionHead({
-            folio: "Transparência",
             title: "O que não conseguimos conferir.",
             text: "Quando a página oficial bloqueia leitura, o item continua na lista com o aviso.",
           }),

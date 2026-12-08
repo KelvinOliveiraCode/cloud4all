@@ -2,11 +2,11 @@
 
 import { h } from "../core/dom.js";
 
-export function viewHead({ folio, title, lede, extra, art }) {
+export function viewHead({ title, lede, extra, art }) {
   const copy = h(
     "div",
     { class: "view-head-copy" },
-    folio ? h("p", { class: "folio" }, folio) : null,
+    null,
     h("h1", { class: "display" }, title),
     lede ? h("p", { class: "lede" }, lede) : null,
     extra ?? null
@@ -24,12 +24,12 @@ export function viewHead({ folio, title, lede, extra, art }) {
   );
 }
 
-export function sectionHead({ folio, title, text, aside }) {
+export function sectionHead({ title, text, aside }) {
   return h(
     "div",
     { class: "section-head" },
     h("div", {}, h("h2", {}, title), text ? h("p", {}, text) : null),
-    h("div", {}, aside ?? (folio ? h("span", { class: "folio" }, folio) : null))
+    h("div", {}, aside ?? null)
   );
 }
 

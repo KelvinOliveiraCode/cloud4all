@@ -186,8 +186,7 @@ export default async function iaView() {
     "div",
     { class: "view" },
     viewHead({
-      folio: "Minha IA",
-      title: h("span", {}, "Um prompt melhor, ", h("em", {}, "sem cadastro"), "."),
+      title: h("span", {}, "Um prompt melhor, sem cadastro."),
       lede: "Monte a pergunta certa e leve para a IA que você já usa. O texto sai daqui com preço, gratuidade e complexidade do catálogo, e com a instrução de não inventar número.",
       art: art("prompt"),
     }),
@@ -249,26 +248,19 @@ export default async function iaView() {
       "section",
       { class: "section" },
       sectionHead({
-        folio: "Como usar",
         title: "Três passos, nenhuma conta.",
         text: "O prompt não substitui a conferência no site oficial. Ele organiza a pergunta para você não receber uma resposta genérica.",
       }),
       h(
         "div",
         { class: "how-list", "data-reveal": "" },
-        how(
-          "01",
-          "Ajuste o contexto",
+        how(          "Ajuste o contexto",
           "Área, orçamento e nível mudam a recomendação. Quanto mais específico o problema, melhor a resposta."
         ),
-        how(
-          "02",
-          "Copie e cole",
+        how(          "Copie e cole",
           "Leve o texto para a IA que você já usa. Ele pede cinco passos e uma comparação simples."
         ),
-        how(
-          "03",
-          "Confira o preço",
+        how(          "Confira o preço",
           "Nenhum modelo sabe a fatura do mês. O valor final está na página oficial do provedor."
         )
       )
@@ -300,11 +292,10 @@ function resolveLevel(value) {
   );
 }
 
-function how(num, title, text) {
+function how(title, text) {
   return h(
     "div",
     { class: "how" },
-    h("span", {}, num),
     h("h3", {}, title),
     h("p", {}, text)
   );

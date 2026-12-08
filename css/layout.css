@@ -13,7 +13,6 @@
   z-index: 100;
   height: var(--header-h);
   background: var(--paper);
-  border-bottom: 1px solid var(--rule);
 }
 
 .header-inner {
@@ -222,13 +221,9 @@ html[data-theme="dark"] .theme-button .icon-moon {
 .menu-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-  counter-reset: menu;
-}
+  gap: 4px;}
 
-.menu-list a {
-  counter-increment: menu;
-  display: flex;
+.menu-list a {  display: flex;
   align-items: baseline;
   gap: 12px;
   padding: 10px 14px;
@@ -245,9 +240,7 @@ html[data-theme="dark"] .theme-button .icon-moon {
   background: color-mix(in srgb, var(--paper) 62%, transparent);
 }
 
-.menu-list a::before {
-  content: counter(menu, decimal-leading-zero);
-  font-family: var(--f-mono);
+.menu-list a::before {  font-family: var(--f-mono);
   font-size: 0.66rem;
   color: var(--ink-3);
   letter-spacing: 0.04em;
@@ -259,7 +252,6 @@ html[data-theme="dark"] .theme-button .icon-moon {
 }
 
 .menu-foot {
-  border-top: 1px solid var(--rule);
   padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom));
   display: flex;
   flex-wrap: wrap;
@@ -276,7 +268,6 @@ html[data-theme="dark"] .theme-button .icon-moon {
   inset: auto 0 0;
   z-index: 95;
   background: var(--paper);
-  border-top: 1px solid var(--rule);
   padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -385,7 +376,6 @@ html[data-theme="dark"] .theme-button .icon-moon {
 
 /* rodapé */
 .site-footer {
-  border-top: 1px solid var(--rule);
   background: var(--paper-2);
   padding-block: clamp(40px, 6vw, 72px) var(--s-5);
 }
@@ -395,7 +385,6 @@ html[data-theme="dark"] .theme-button .icon-moon {
   grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
   gap: var(--s-6);
   padding-bottom: var(--s-7);
-  border-bottom: 1px solid var(--rule);
 }
 
 .footer-brand .brand-name {

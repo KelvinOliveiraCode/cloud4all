@@ -24,8 +24,7 @@ export async function aprenderView() {
     "div",
     { class: "view" },
     viewHead({
-      folio: "Aprender",
-      title: h("span", {}, "Seis módulos para ", h("em", {}, "parar de adivinhar"), "."),
+      title: h("span", {}, "Seis módulos para parar de adivinhar."),
       lede: "Cada módulo tem uma leitura curta, cartões independentes e três perguntas. O progresso fica salvo neste navegador.",
       art: art("layers"),
     }),
@@ -71,7 +70,6 @@ export async function aprenderView() {
             class: `module-row${progress.includes(module.id) ? " is-done" : ""}`,
             href: `#/aprender/${module.id}`,
           },
-          h("span", { class: "row-n" }, String(module.numero).padStart(2, "0")),
           h(
             "div",
             {},
@@ -94,7 +92,6 @@ export async function aprenderView() {
       "section",
       { class: "section" },
       sectionHead({
-        folio: "Mitos",
         title: "Três frases que custam caro.",
         text: "Nenhuma delas é mentira absoluta, mas todas escondem uma parte da conta.",
       }),
@@ -102,17 +99,17 @@ export async function aprenderView() {
         "div",
         { class: "myth-grid", "data-reveal": "" },
         myth(
-          "Mito 01",
+          "Mito",
           "Nuvem é sempre mais barata.",
           "Não. Uma máquina ligada sem uso custa igual. A economia vem de desligar, redimensionar e medir, não do lugar onde o servidor está."
         ),
         myth(
-          "Mito 02",
+          "Mito",
           "Grátis para sempre quer dizer sem limite.",
           "Não. Todo tier gratuito tem faixa de uso. Passar da faixa, ou continuar depois do prazo, gera cobrança normal."
         ),
         myth(
-          "Mito 03",
+          "Mito",
           "Migrar para a nuvem resolve segurança.",
           "Não. Muda quem cuida do quê. A estrutura física fica com o provedor; contas, permissões, código e dados continuam seus."
         )
@@ -135,7 +132,7 @@ export async function aprenderView() {
             "O próximo passo é aplicar em um caso real. O recomendador usa as mesmas regras que os módulos explicam."
           )
         ),
-        h("a", { class: "btn btn--solid", href: "#/encontrar" }, "Ir para o recomendador", icon("arrow", 16))
+        h("a", { class: "btn btn--solid", href: "#/encontrar" }, "Ir para o recomendador")
       )
     )
   );
@@ -258,7 +255,7 @@ export async function moduloView(ctx) {
               "Copiar resultado",
               icon("copy", 15)
             ),
-            h("a", { class: "btn btn--solid", href: "#/aprender" }, "Voltar aos módulos", icon("arrow", 15))
+            h("a", { class: "btn btn--solid", href: "#/aprender" }, "Voltar aos módulos")
           ),
           quizCopyState
         )
@@ -328,8 +325,7 @@ export async function moduloView(ctx) {
                   renderQuiz();
                 },
               },
-              quizState.index + 1 >= total ? "Ver resultado" : "Próxima pergunta",
-              icon("arrow", 15)
+              quizState.index + 1 >= total ? "Ver resultado" : "Próxima pergunta"
             )
           )
         )
@@ -372,7 +368,6 @@ export async function moduloView(ctx) {
       h(
         "div",
         {},
-        h("p", { class: "folio" }, `Aprender / ${module.titulo}`),
         h("h1", { class: "display" }, module.titulo),
         h("p", { class: "lede" }, module.chamada)
       ),
@@ -392,7 +387,6 @@ export async function moduloView(ctx) {
         h(
           "article",
           { class: "lesson" },
-          h("span", { class: "lesson-n" }, String(position + 1).padStart(2, "0")),
           h("div", {}, h("h3", {}, card.t), h("p", {}, card.d))
         )
       )
@@ -408,7 +402,7 @@ export async function moduloView(ctx) {
             "a",
             { href: `#/aprender/${previous.id}` },
             h("span", {}, "Módulo anterior"),
-            h("strong", {}, `${String(previous.numero).padStart(2, "0")} · ${previous.titulo}`)
+            h("strong", {}, previous.titulo)
           )
         : h("span", {}),
       next
@@ -416,7 +410,7 @@ export async function moduloView(ctx) {
             "a",
             { href: `#/aprender/${next.id}` },
             h("span", {}, "Próximo módulo"),
-            h("strong", {}, `${String(next.numero).padStart(2, "0")} · ${next.titulo}`)
+            h("strong", {}, next.titulo)
           )
         : h(
             "a",
@@ -427,9 +421,8 @@ export async function moduloView(ctx) {
     ),
 
     h("div", { class: "module-aside", style: { "margin-top": "40px" } },
-      h("p", { class: "folio" }, "Atalho"),
       h("p", {}, "Quer ver os termos deste módulo em uma lista só? O glossário tem busca sem acento e filtro por categoria."),
-      h("a", { class: "text-link", href: "#/glossario" }, "Abrir glossário", icon("arrow", 15))
+      h("a", { class: "text-link", href: "#/glossario" }, "Abrir glossário")
     )
   );
 

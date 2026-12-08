@@ -8,9 +8,7 @@ export default async function naoEncontradoView() {
     h(
       "div",
       { class: "notfound" },
-      h("div", { class: "notfound-art", html: art("broken") }),
-      h("p", { class: "folio" }, "Erro 404"),
-      h("h1", { class: "display" }, "Essa página não existe."),
+      h("div", { class: "notfound-art", html: art("broken") }),      h("h1", { class: "display" }, "Essa página não existe."),
       h(
         "p",
         {},
@@ -19,7 +17,7 @@ export default async function naoEncontradoView() {
       h(
         "div",
         { class: "btn-row", style: { "justify-content": "center" } },
-        h("a", { class: "btn btn--solid", href: "#/inicio" }, "Voltar ao início", icon("arrow", 15)),
+        h("a", { class: "btn btn--solid", href: "#/inicio" }, "Voltar ao início"),
         h("a", { class: "btn btn--quiet", href: "#/catalogo" }, "Abrir o catálogo")
       )
     )

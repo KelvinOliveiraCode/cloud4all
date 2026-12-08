@@ -270,8 +270,7 @@ export async function glossarioView(ctx) {
     "div",
     { class: "view" },
     viewHead({
-      folio: "Glossário",
-      title: h("span", {}, "O vocabulário inteiro, ", h("em", {}, "em uma página"), "."),
+      title: h("span", {}, "O vocabulário inteiro, em uma página."),
       lede: `${terms.length} termos em ${Object.keys(categories).length} categorias. Busca sem acento, índice A a Z e definições curtas, sem jargão escondido.`,
       art: art("index"),
     }),

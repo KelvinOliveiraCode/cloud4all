@@ -1,8 +1,8 @@
 {
   "fonte": "Cloud4All",
   "site": "https://kelvinoliveiracode.github.io/cloud4all/",
-  "catalogo_json": "https://kelvinoliveiracode.github.io/cloud4all/catalogo.json",
-  "snapshot": "nov/2026",
+  "catalogo_json": "https://kelvinoliveiracode.github.io/cloud4all/data/catalogo.json",
+  "snapshot": "30/11/2026",
   "moeda": "BRL",
   "nota_precos": "valores aproximados em reais para uso pequeno (conversão aproximada de USD 1 ≈ R$ 5,50); o plano gratuito da AWS vale até 6 meses para conta nova, com até 200 USD em créditos, e contas antigas podem manter 12 meses; confirme sempre na página oficial de cada serviço",
   "total": 145,
@@ -25,7 +25,7 @@
     "id": "identificador estável do serviço",
     "provedor": "marca do serviço",
     "nome": "nome do serviço",
-    "areas": "para qué serve (ver o dicionário 'areas')",
+    "areas": "para que serve (ver o dicionário 'areas')",
     "gratis": "sempre | temporario | nao",
     "min": "preço mínimo mensal aproximado, em R$",
     "max": "preço máximo mensal aproximado, em R$",
@@ -179,7 +179,7 @@
       "max": 70,
       "complexidade": 3,
       "frase": "banco global com nível gratuito mensal",
-      "gratuidade": "1.000 RU/s gratuitas por mês",
+      "gratuidade": "1.000 unidades de capacidade de banco por segundo por mês (RU/s) gratuitas",
       "doc": "https://azure.microsoft.com/pt-br/products/cosmos-db",
       "preco": "https://azure.microsoft.com/pt-br/pricing/details/cosmos-db/autoscale/"
     },
@@ -915,7 +915,7 @@
       "min": 100,
       "max": 600,
       "complexidade": 4,
-      "frase": "engenharia de dados com Spark",
+      "frase": "preparar e analisar grandes volumes de dados com o Spark, ferramenta de processamento distribuído",
       "gratuidade": "14 dias de teste",
       "doc": "https://azure.microsoft.com/pt-br/products/databricks",
       "preco": "https://azure.microsoft.com/pt-br/pricing/details/databricks/"
@@ -1507,7 +1507,7 @@
       "min": 150,
       "max": 600,
       "complexidade": 4,
-      "frase": "Hadoop e Spark gerenciados",
+      "frase": "processamento de grandes volumes de dados com Hadoop e Spark, ferramentas de processamento distribuído, administrados pelo provedor",
       "gratuidade": "Sem nível gratuito",
       "doc": "https://azure.microsoft.com/pt-br/products/hdinsight",
       "preco": "https://azure.microsoft.com/pt-br/pricing/details/hdinsight/"
@@ -1603,7 +1603,7 @@
       "min": 50,
       "max": 300,
       "complexidade": 4,
-      "frase": "Hadoop e Spark gerenciados",
+      "frase": "processamento de grandes volumes de dados com Hadoop e Spark, ferramentas de processamento distribuído, administrados pelo provedor",
       "gratuidade": "Sem nível gratuito",
       "doc": "https://cloud.google.com/dataproc/docs",
       "preco": "https://cloud.google.com/dataproc/pricing"
@@ -1668,7 +1668,7 @@
       "max": 60,
       "complexidade": 4,
       "frase": "4 CPUs e 24 GB grátis para sempre",
-      "gratuidade": "4 OCPU + 24 GB sempre grátis",
+      "gratuidade": "4 unidades de processamento (OCPU) e 24 GB de memória sempre grátis",
       "doc": "https://docs.oracle.com/en-us/iaas/Content/Compute/home.htm",
       "preco": "https://www.oracle.com/cloud/pricing/"
     },
@@ -1956,7 +1956,7 @@
       "max": 20,
       "complexidade": 2,
       "frase": "código sob demanda com cota grátis",
-      "gratuidade": "90 mil GB-s por mês grátis",
+      "gratuidade": "90 mil gigabytes de memória por segundo de uso (GB-s) por mês grátis",
       "doc": "https://docs.digitalocean.com/products/functions/",
       "preco": "https://www.digitalocean.com/pricing"
     },

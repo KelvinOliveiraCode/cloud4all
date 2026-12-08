@@ -355,7 +355,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s-3);
-  border-top: 1px solid var(--rule);
   font-size: 0.78rem;
   color: var(--ink-3);
 }
@@ -612,8 +611,6 @@
 /* estado vazio */
 .empty {
   padding: var(--s-7) var(--s-5);
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
   display: grid;
   gap: var(--s-3);
   justify-items: start;
@@ -684,12 +681,7 @@
   text-transform: uppercase;
 }
 
-.rule-label::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--rule);
-}
+
 
 @media (max-width: 720px) {
   .dialog {

@@ -255,7 +255,6 @@ hr {
   font-size: var(--step-0);
   color: var(--ink);
   text-decoration: none;
-  border-bottom: 1px solid var(--rule-strong);
 }
 
 .text-link svg {
