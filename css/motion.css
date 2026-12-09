@@ -13,11 +13,15 @@
 
 .site-main,
 .site-footer,
-.mobile-bar,
-.menu {
+.mobile-bar {
   position: relative;
   z-index: 1;
 }
+
+/* O .menu fica fora deste grupo de propósito: o layout.css dá a ele
+   z-index 130 para o painel aberto ficar acima do conteúdo. Incluí-lo
+   aqui zeraria esse valor para 1 e o conteúdo da página pintaria por
+   cima do menu aberto (o motion.css carrega depois do layout.css). */
 
 .site-header {
   position: fixed;
@@ -285,6 +289,15 @@
 /* foco em alvo depois de navegar */
 :target {
   scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+/* Ajuste fino do menu no mobile: o botão Menu do topo fica um pouco
+   mais à direita (vive aqui, e não no layout.css, para não reescrever
+   as quebras de linha CRLF daquele arquivo). */
+@media (max-width: 720px) {
+  .menu-toggle {
+    margin-right: -8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
