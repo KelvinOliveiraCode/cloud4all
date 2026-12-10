@@ -20,3 +20,9 @@ html[data-theme="dark"] .selfevopi-mark-white{display:block}
 .selfevopi-toggle .selfevopi-mark-white{display:block}
 .selfevopi-toggle .selfevopi-mark,.selfevopi-toggle .selfevopi-mark-white{width:34px;height:34px}
 .selfevopi-title{font-size:var(--step-2)}
+
+@media (max-width:720px){
+  /* botão menor no celular: cobre menos conteúdo e pede menos folga no fim da página */
+  .selfevopi-toggle{width:52px;min-width:52px;min-height:52px}
+  .selfevopi-toggle .selfevopi-mark,.selfevopi-toggle .selfevopi-mark-white{width:28px;height:28px}
+}

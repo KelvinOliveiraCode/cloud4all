@@ -154,7 +154,7 @@ export default async function inicioView() {
       { class: "section" },
       h(
         "div",
-        { class: "od-row", style: { "--od-gap": "24px" } },
+        { class: "od-row od-row--stack", style: { "--od-gap": "24px" } },
         h(
           "div",
           { class: "od-fill" },
@@ -198,7 +198,7 @@ export default async function inicioView() {
       { class: "section" },
       h(
         "div",
-        { class: "od-row", style: { "--od-gap": "24px" } },
+        { class: "od-row od-row--stack", style: { "--od-gap": "24px" } },
         h(
           "div",
           { class: "od-fill" },

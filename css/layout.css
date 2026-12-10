@@ -464,7 +464,13 @@ html[data-theme="dark"] .theme-button .icon-moon {
   }
 
   .site-main {
-    padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom));
+    /* folga para a barra inferior + o botão flutuante do SelfEvoPI,
+       para o fim do conteúdo não ficar escondido atrás dele */
+    padding-bottom: calc(var(--bar-h) + 84px + env(safe-area-inset-bottom));
+  }
+
+  html {
+    scroll-padding-bottom: calc(var(--bar-h) + 100px + env(safe-area-inset-bottom));
   }
 
   .site-footer {

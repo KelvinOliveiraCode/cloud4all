@@ -30,7 +30,7 @@ export async function glossarioView(ctx) {
     class: "input",
     type: "search",
     id: "glossario-busca",
-    placeholder: "Buscar termo, sigla ou expressão",
+    placeholder: "Buscar termo ou sigla",
     autocomplete: "off",
     value: state.query,
     "aria-label": "Buscar no glossário",

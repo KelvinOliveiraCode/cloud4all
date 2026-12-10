@@ -46,7 +46,7 @@ export default async function catalogoView(ctx) {
   const searchInput = h("input", {
     class: "input",
     type: "search",
-    placeholder: "Buscar por nome, provedor ou uso",
+    placeholder: "Buscar por nome ou provedor",
     value: state.query,
     "aria-label": "Buscar no catálogo",
     autocomplete: "off",
