@@ -90,22 +90,22 @@ html[data-theme="dark"] {
   --paper-3: #1f231c;
   --panel: #141712;
   --ink: #ece9e0;
-  --ink-2: #c1c4b6;
-  --ink-3: #8e9284;
-  --rule: rgba(236, 233, 224, 0.16);
-  --rule-strong: rgba(236, 233, 224, 0.34);
-  --accent: #9cc9ae;
+  --ink-2: #d3d6c8;
+  --ink-3: #b3b8a6;
+  --rule: rgba(236, 233, 224, 0.22);
+  --rule-strong: rgba(236, 233, 224, 0.45);
+  --accent: #7fb894;
   --accent-ink: #101a14;
-  --accent-2: #c6e3d2;
-  --accent-soft: #1a2a20;
+  --accent-2: #a9d6b6;
+  --accent-soft: #1e3226;
   --danger: #d99a8a;
   --warn: #d4b483;
-  --ok: #9cc9ae;
-  --focus: #9cc9ae;
+  --ok: #7fb894;
+  --focus: #7fb894;
 
-  --art-line: rgba(236, 233, 224, 0.4);
-  --art-faint: rgba(236, 233, 224, 0.13);
-  --art-accent: #9cc9ae;
+  --art-line: rgba(236, 233, 224, 0.55);
+  --art-faint: rgba(236, 233, 224, 0.2);
+  --art-accent: #7fb894;
 }
 
 @media (max-width: 720px) {

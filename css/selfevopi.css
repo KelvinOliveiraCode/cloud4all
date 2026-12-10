@@ -26,3 +26,8 @@ html[data-theme="dark"] .selfevopi-mark-white{display:block}
   .selfevopi-toggle{width:52px;min-width:52px;min-height:52px}
   .selfevopi-toggle .selfevopi-mark,.selfevopi-toggle .selfevopi-mark-white{width:28px;height:28px}
 }
+
+/* no escuro o botão usa o glifo escuro: o branco sobre o verde-menta
+   tinha contraste 1,85:1 e quase sumia; o escuro fica em 8,26:1 */
+html[data-theme="dark"] .selfevopi-toggle .selfevopi-mark-white{display:none}
+html[data-theme="dark"] .selfevopi-toggle .selfevopi-mark{display:block}

@@ -453,6 +453,12 @@ html[data-theme="dark"] .theme-button .icon-moon {
     display: none;
   }
 
+  /* sem o nav, o empurrão para a direita morava nele: sem isto a lua
+     e o Menu ficavam colados na marca, no meio do cabeçalho */
+  .header-actions {
+    margin-inline-start: auto;
+  }
+
   .menu-toggle {
     display: inline-flex;
   }
